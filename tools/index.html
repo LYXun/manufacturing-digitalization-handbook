@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>建设清单生成器 · 制造业数字化手册</title>
+<meta name="description" content="选择企业规模、行业、数据基础与最痛的问题，生成一份系统优先级清单、建设顺序与验收指标。结果可打印或导出 PDF。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312181a'/%3E%3Cpath d='M6 25h20M8 25V15l6 4v-4l6 4V9h4v16' fill='none' stroke='%23bf4423' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-site="tools">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="i-check"><path d="M20 6 9 17l-5-5"/></g>
+    <g id="i-alert"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></g>
+    <g id="i-info"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></g>
+    <g id="i-print"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></g>
+    <g id="i-refresh"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></g>
+    <g id="i-target"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></g>
+    <g id="i-arrow"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+  </defs>
+</svg>
+
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="site-brand" href="../index.html">
+      <span class="site-mark">MD</span>
+      <span class="site-bt"><strong>制造业数字化手册</strong><em>MANUFACTURING DIGITAL HANDBOOK</em></span>
+    </a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a data-nav="home" href="../index.html">首页</a>
+      <a data-nav="atlas" href="../factory-software-atlas/index.html">系统图谱</a>
+      <a data-nav="plan" href="../implementation-plan/index.html">实施方案</a>
+      <a data-nav="industry" href="../industry/index.html">行业版</a>
+      <a data-nav="tools" href="../tools/index.html">建设清单</a>
+    </nav>
+    <span class="site-badge">静态站点 · 离线可用</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <header class="page-head">
+    <p class="kicker"><span class="tick"></span>TOOLS / 01</p>
+    <h1>建设清单生成器</h1>
+    <p class="lead">回答五组问题，得到一份属于你的<strong>系统优先级清单 + 建设顺序 + 验收指标</strong>。规则来自站内的系统图谱与实施方案，结果可打印或导出 PDF，用于内部讨论与立项初稿。</p>
+    <p class="meta-line">规则版本 V1.5 · 数据与图谱同源 · 结果仅保存在当前页面，不上传任何信息</p>
+  </header>
+
+  <section class="panel" id="inputPanel" aria-label="输入条件">
+    <div class="field">
+      <h2><span class="f-no">01</span>企业规模</h2>
+      <div class="opts" id="scaleOpts"></div>
+    </div>
+
+    <div class="field">
+      <h2><span class="f-no">02</span>所属行业</h2>
+      <div class="opts" id="industryOpts"></div>
+    </div>
+
+    <div class="field">
+      <h2><span class="f-no">03</span>数据基础</h2>
+      <div class="opts vertical" id="foundationOpts"></div>
+    </div>
+
+    <div class="field">
+      <h2><span class="f-no">04</span>最痛的问题<em class="hint">选 1–3 个，越聚焦结果越有用</em></h2>
+      <div class="pain-grid" id="painOpts"></div>
+      <p class="field-msg" id="painMsg" hidden>最多选择 3 个痛点。先解决最影响交付的那个。</p>
+    </div>
+
+    <div class="field">
+      <h2><span class="f-no">05</span>已具备的系统<em class="hint">可选，已具备的不会再重复推荐</em></h2>
+      <div class="opts" id="existingOpts"></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-dark" id="generateBtn" type="button">
+        <svg viewBox="0 0 24 24" class="ic"><use href="#i-target"/></svg>生成建设清单
+      </button>
+      <button class="btn" id="resetBtn" type="button">
+        <svg viewBox="0 0 24 24" class="ic"><use href="#i-refresh"/></svg>重置条件
+      </button>
+    </div>
+  </section>
+
+  <section class="result" id="result" hidden aria-live="polite"></section>
+
+  <div class="callout note">
+    <svg viewBox="0 0 24 24" class="ic"><use href="#i-info"/></svg>
+    <div>这是一份<strong>讨论起点，不是选型结论</strong>。它按通用规则排序，无法替代现场诊断。落地前请至少完成：库房账实抽查、一张工单全程跟踪、一个月停机记录核对。</div>
+  </div>
+
+  <footer class="page-foot site-foot">
+    <span>建设清单生成器 · V1.5 · 2026-12-10</span>
+    <nav aria-label="站点导航">
+      <a href="../index.html">首页</a>
+      <a href="../factory-software-atlas/index.html">系统图谱</a>
+      <a href="../implementation-plan/index.html">实施方案</a>
+      <a href="../tools/index.html">建设清单</a>
+      <a href="../index.html#feedback">纠错与建议</a>
+    </nav>
+    <span>内容为个人独立整理的通识梳理与规则模板，不代表任何厂商或机构，不构成商业选型建议。</span>
+  </footer>
+</main>
+
+<script src="../data/atlas.js"></script>
+<script src="../data/metrics.js"></script>
+<script src="../data/pains.js"></script>
+<script src="../data/industries.js"></script>
+<script src="generator.js"></script>
+</body>
+</html>

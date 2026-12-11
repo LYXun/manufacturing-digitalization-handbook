@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>工厂软件图谱 · 制造业软件全景</title>
+<meta name="description" content="一页看懂工厂里到底有哪些软件：ISA-95 五层架构、58 套系统的定位与边界、从订单到交付的数据链路、选型路线与术语速查。">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312181a'/%3E%3Cpath d='M6 25h20M8 25V15l6 4v-4l6 4V9h4v16' fill='none' stroke='%23bf4423' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body data-page="overview" data-site="atlas">
+
+<!-- ============ 图标雪碧图（Lucide，内联，离线可用） ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="i-layers"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></g>
+    <g id="i-grid"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></g>
+    <g id="i-branch"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></g>
+    <g id="i-route"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></g>
+    <g id="i-book"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></g>
+    <g id="i-gauge"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></g>
+    <g id="i-search"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></g>
+    <g id="i-star"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2Z"/></g>
+    <g id="i-arrow-right"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+    <g id="i-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></g>
+    <g id="i-check"><path d="M20 6 9 17l-5-5"/></g>
+    <g id="i-alert"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></g>
+    <g id="i-factory"><path d="M2 20h20"/><path d="M4 20V9l6 4V9l6 4V4h4v16"/></g>
+    <g id="i-box"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></g>
+    <g id="i-cpu"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></g>
+    <g id="i-db"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></g>
+    <g id="i-pen"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></g>
+    <g id="i-bank"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></g>
+    <g id="i-gear"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></g>
+    <g id="i-info"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></g>
+    <g id="i-chevron"><path d="m9 18 6-6-6-6"/></g>
+    <g id="i-menu"><path d="M4 6h16M4 12h16M4 18h16"/></g>
+    <g id="i-refresh"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></g>
+    <g id="i-filter"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3Z"/></g>
+    <g id="i-spark"><path d="m12 3 1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3Z"/></g>
+    <g id="i-link"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></g>
+  </defs>
+</svg>
+
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="site-brand" href="../index.html">
+      <span class="site-mark">MD</span>
+      <span class="site-bt"><strong>制造业数字化手册</strong><em>MANUFACTURING DIGITAL HANDBOOK</em></span>
+    </a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a data-nav="home" href="../index.html">首页</a>
+      <a data-nav="atlas" href="../factory-software-atlas/index.html">系统图谱</a>
+      <a data-nav="plan" href="../implementation-plan/index.html">实施方案</a>
+      <a data-nav="industry" href="../industry/index.html">行业版</a>
+      <a data-nav="tools" href="../tools/index.html">建设清单</a>
+    </nav>
+    <span class="site-badge">静态站点 · 离线可用</span>
+  </div>
+</header>
+
+<div class="shell">
+  <!-- ============ 侧边栏（全站唯一，静态冻结） ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="ic"><use href="#i-factory"/></svg>
+      </div>
+      <div class="brand-text">
+        <strong>工厂软件图谱</strong>
+        <span>MANUFACTURING ATLAS</span>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="主导航">
+      <a class="nav-item" data-nav="overview" href="#/overview">
+        <svg viewBox="0 0 24 24" class="ic"><use href="#i-layers"/></svg><span>全景地图</span><em>01</em>
+      </a>
+      <a class="nav-item" data-nav="atlas" href="#/atlas">
+        <svg viewBox="0 0 24 24" class="ic"><use href="#i-grid"/></svg><span>系统图谱</span><em>02</em>
+      </a>
+      <a class="nav-item" data-nav="flow" href="#/flow">
+        <svg viewBox="0 0 24 24" class="ic"><use href="#i-branch"/></svg><span>数据链路</span><em>03</em>
+      </a>
+      <a class="nav-item" data-nav="select" href="#/select">
+        <svg viewBox="0 0 24 24" class="ic"><use href="#i-route"/></svg><span>选型路线</span><em>04</em>
+      </a>
+      <a class="nav-item" data-nav="glossary" href="#/glossary">
+        <svg viewBox="0 0 24 24" class="ic"><use href="#i-book"/></svg><span>术语速查</span><em>05</em>
+      </a>
+      <a class="nav-item" data-nav="assess" href="#/assess">
+        <svg viewBox="0 0 24 24" class="ic"><use href="#i-gauge"/></svg><span>成熟度自评</span><em>06</em>
+      </a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="fav-pill" data-fav-count>0</div>
+      <p>收藏的系统会记在本机浏览器里，刷新不丢。</p>
+      <span class="ver">V1.1 · 2026-12-10 · 离线可用</span>
+    </div>
+  </aside>
+
+  <div class="sidebar-scrim" data-close-sidebar></div>
+
+  <!-- ============ 主区域 ============ -->
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" data-open-sidebar aria-label="打开导航">
+        <svg viewBox="0 0 24 24" class="ic"><use href="#i-menu"/></svg>
+      </button>
+      <div class="crumb">
+        <a class="crumb-home" href="../index.html">首页</a>
+        <svg viewBox="0 0 24 24" class="ic crumb-sep"><use href="#i-chevron"/></svg>
+        <span class="crumb-root">图谱</span>
+        <svg viewBox="0 0 24 24" class="ic crumb-sep"><use href="#i-chevron"/></svg>
+        <span class="crumb-cur" id="crumbCurrent">全景地图</span>
+      </div>
+      <div class="topbar-right">
+        <span class="stat-chip" id="topStat">— 套系统</span>
+        <button class="icon-btn" data-open-atlas title="跳到系统图谱">
+          <svg viewBox="0 0 24 24" class="ic"><use href="#i-search"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="view">
+
+      <!-- ================= 01 全景地图 ================= -->
+      <section class="view is-active" id="view-overview" data-view="overview">
+        <header class="view-head">
+          <p class="kicker"><span class="tick"></span>OVERVIEW / 01</p>
+          <h1>一家工厂，<br>到底需要多少套软件？</h1>
+          <p class="lead">答案不是“越多越好”。制造业软件的真正结构是五层：<strong>设备给数据、控制层执行、监控层采集、运营层调度、经营层算账</strong>。看清层次，才知道该买什么、不该买什么，以及为什么两个系统总是对不上。</p>
+          <div class="hero-stats" id="heroStats"></div>
+        </header>
+
+        <section class="block reveal">
+          <div class="block-head">
+            <div>
+              <p class="kicker-s">ARCHITECTURE</p>
+              <h2>ISA-95 五层架构</h2>
+            </div>
+            <p class="block-note">点任意一层，直接查看该层的系统清单</p>
+          </div>
+          <div class="layer-stack" id="layerStack"></div>
+          <p class="foot-note">
+            <svg viewBox="0 0 24 24" class="ic"><use href="#i-info"/></svg>
+            数据自下而上汇总、指令自上而下分解。绝大多数“系统集成失败”，本质是某一层的职责没划清。
+          </p>
+        </section>
+
+        <section class="block reveal">
+          <div class="block-head">
+            <div>
+              <p class="kicker-s">THREE CHAINS</p>
+              <h2>三条主链路</h2>
+            </div>
+            <p class="block-note">所有系统最终都挂在这三条链上</p>
+          </div>
+          <div class="chain-grid">
+            <article class="chain-card">
+              <span class="chain-no">A</span>
+              <h3>产品链路</h3>
+              <p class="chain-sub">把想法变成能造出来的东西</p>
+              <p>CAD 建模 → CAE 验证 → CAPP 工艺 → PLM 管版本与变更 → BOM 下发到 ERP / MES。</p>
+              <div class="chain-foot"><span class="tag">决定“能不能造”</span></div>
+            </article>
+            <article class="chain-card">
+              <span class="chain-no">B</span>
+              <h3>订单链路</h3>
+              <p class="chain-sub">把客户需求变成准时交付</p>
+              <p>CRM 接单 → ERP 算料 → APS 排程 → MES 执行 → WMS 出入库 → TMS 发运 → 财务结算。</p>
+              <div class="chain-foot"><span class="tag">决定“交不交得出来”</span></div>
+            </article>
+            <article class="chain-card">
+              <span class="chain-no">C</span>
+              <h3>数据链路</h3>
+              <p class="chain-sub">把现场信号变成经营判断</p>
+              <p>传感器 / PLC → 边缘网关 → SCADA → 时序库 → 数据中台 → BI / AI 应用。</p>
+              <div class="chain-foot"><span class="tag">决定“看不看得清”</span></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="block reveal">
+          <div class="block-head">
+            <div>
+              <p class="kicker-s">CONFUSION</p>
+              <h2>最容易搞混的三对系统</h2>
+            </div>
+            <p class="block-note">选型会上最常吵的三个问题</p>
+          </div>
+          <div class="pair-list">
+            <article class="pair">
+              <div class="pair-top"><span class="pair-a">ERP</span><span class="pair-vs">vs</span><span class="pair-b">MES</span></div>
+              <p><strong>ERP 管“账”，MES 管“活”。</strong>ERP 关心订了多少、花了多少、库存还有多少；MES 关心这一件现在在哪道工序、谁在做、参数是否合格。把 MES 做成 ERP 的录入终端，是失败率最高的做法。</p>
+            </article>
+            <article class="pair">
+              <div class="pair-top"><span class="pair-a">MRP</span><span class="pair-vs">vs</span><span class="pair-b">APS</span></div>
+              <p><strong>MRP 算“要什么料”，APS 算“在哪台机、什么顺序”。</strong>MRP 通常无限产能、按天粒度；APS 有限产能、按分钟粒度。没有准确的工艺工时，APS 只是把错误排得更精致。</p>
+            </article>
+            <article class="pair">
+              <div class="pair-top"><span class="pair-a">WMS</span><span class="pair-vs">vs</span><span class="pair-b">WCS</span></div>
+              <p><strong>WMS 决定“做什么”，WCS 决定“机器怎么动”。</strong>WMS 管库位、批次、波次；WCS 对接堆垛机、输送线、分拣机。边界写不清，设备一故障就会互相甩锅。</p>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <!-- ================= 02 系统图谱 ================= -->
+      <section class="view" id="view-atlas" data-view="atlas">
+        <header class="view-head">
+          <p class="kicker"><span class="tick"></span>SYSTEM ATLAS / 02</p>
+          <h1>系统图谱</h1>
+          <p class="lead">按类别浏览工厂里真实存在的软件。点开任一系统，可以看到它的定位、核心模块、上下游关系、选型要点与常见坑。</p>
+        </header>
+
+        <div class="toolbar">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" class="ic"><use href="#i-search"/></svg>
+            <input type="search" id="atlasSearch" placeholder="搜索系统名 / 缩写 / 厂商，例如 MES、排程、SAP" autocomplete="off">
+            <kbd>⌘K</kbd>
+          </label>
+          <div class="toolbar-right">
+            <button class="chip chip-fav" id="favToggle" aria-pressed="false">
+              <svg viewBox="0 0 24 24" class="ic"><use href="#i-star"/></svg>仅看收藏
+            </button>
+            <button class="chip" id="resetFilter">
+              <svg viewBox="0 0 24 24" class="ic"><use href="#i-refresh"/></svg>重置
+            </button>
+          </div>
+        </div>
+
+        <div class="cat-row" id="catRow"></div>
+
+        <div class="filter-row">
+          <label class="select-wrap">
+            <span>行业</span>
+            <select id="industryFilter"></select>
+          </label>
+          <label class="select-wrap">
+            <span>部署</span>
+            <select id="deployFilter"></select>
+          </label>
+          <p class="result-count" id="resultCount">—</p>
+        </div>
+
+        <div class="card-grid" id="systemGrid"></div>
+        <div class="empty" id="atlasEmpty" hidden>
+          <svg viewBox="0 0 24 24" class="ic"><use href="#i-filter"/></svg>
+          <p>没有匹配的系统</p>
+          <span>换个关键词，或清空筛选条件。</span>
+          <button class="btn btn-ghost" id="emptyReset">清空筛选</button>
+        </div>
+      </section>
+
+      <!-- ================= 03 数据链路 ================= -->
+      <section class="view" id="view-flow" data-view="flow">
+        <header class="view-head">
+          <p class="kicker"><span class="tick"></span>DATA FLOW / 03</p>
+          <h1>从订单到交付</h1>
+          <p class="lead">八步走完一张订单。每一步都标出：由哪些系统承担、流转什么数据对象、最容易在哪断掉。点击步骤切换详情。</p>
+        </header>
+
+        <div class="flow-rail" id="flowRail" role="tablist" aria-label="订单到交付链路"></div>
+
+        <article class="flow-detail" id="flowDetail" aria-live="polite"></article>
+
+        <div class="flow-legend">
+          <span><i class="dot-sys"></i>承担系统</span>
+          <span><i class="dot-in"></i>输入</span>
+          <span><i class="dot-out"></i>输出</span>
+        </div>
+      </section>
+
+      <!-- ================= 04 选型路线 ================= -->
+      <section class="view" id="view-select" data-view="select">
+        <header class="view-head">
+          <p class="kicker"><span class="tick"></span>ROADMAP / 04</p>
+          <h1>选型路线</h1>
+          <p class="lead">同样的软件清单，不同的上法。按企业形态选择路线，看每一步该解决什么问题、投入强度如何、以及最该避免的坑。</p>
+        </header>
+
+        <div class="tabs" id="pathTabs" role="tablist" aria-label="企业形态"></div>
+        <article class="path-panel" id="pathPanel" aria-live="polite"></article>
+      </section>
+
+      <!-- ================= 05 术语速查 ================= -->
+      <section class="view" id="view-glossary" data-view="glossary">
+        <header class="view-head">
+          <p class="kicker"><span class="tick"></span>GLOSSARY / 05</p>
+          <h1>术语速查</h1>
+          <p class="lead">开会时听不懂的那些缩写，这里都有。搜索或按标签筛选，点开看完整解释。</p>
+        </header>
+
+        <div class="toolbar">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" class="ic"><use href="#i-search"/></svg>
+            <input type="search" id="glossarySearch" placeholder="搜索术语，例如 OEE、齐套率、BOM" autocomplete="off">
+          </label>
+          <div class="toolbar-right">
+            <button class="chip" id="glossaryReset">
+              <svg viewBox="0 0 24 24" class="ic"><use href="#i-refresh"/></svg>重置
+            </button>
+          </div>
+        </div>
+
+        <div class="cat-row" id="tagRow"></div>
+        <div class="gloss-list" id="glossList"></div>
+        <div class="empty" id="glossEmpty" hidden>
+          <svg viewBox="0 0 24 24" class="ic"><use href="#i-book"/></svg>
+          <p>没有找到这个术语</p>
+          <span>试试更短的关键词，或清空筛选。</span>
+        </div>
+      </section>
+
+      <!-- ================= 06 成熟度自评 ================= -->
+      <section class="view" id="view-assess" data-view="assess">
+        <header class="view-head">
+          <p class="kicker"><span class="tick"></span>SELF CHECK / 06</p>
+          <h1>数字化成熟度自评</h1>
+          <p class="lead">六道题，粗略判断工厂现在处在哪一档，以及下一步最该补什么。结果只存在本机浏览器。</p>
+        </header>
+
+        <div class="assess-layout">
+          <form class="assess-form" id="assessForm"></form>
+          <aside class="assess-side">
+            <div class="score-card" id="scoreCard">
+              <p class="kicker-s">CURRENT SCORE</p>
+              <div class="score-num"><span id="scoreValue">0</span><em>/ 18</em></div>
+              <div class="score-bar"><i id="scoreBar"></i></div>
+              <p class="score-hint" id="scoreHint">完成右侧六道题后给出档位判断。</p>
+              <button class="btn btn-primary" id="resetAssess" type="button">
+                <svg viewBox="0 0 24 24" class="ic"><use href="#i-refresh"/></svg>重新作答
+              </button>
+            </div>
+            <div class="level-card" id="levelCard" hidden></div>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="page-foot site-foot">
+      <span>工厂软件图谱 · V1.1 · 静态站点</span>
+      <nav aria-label="站点导航">
+        <a href="../index.html">首页</a>
+        <a href="../factory-software-atlas/index.html">系统图谱</a>
+        <a href="../implementation-plan/index.html">实施方案</a>
+        <a href="../tools/index.html">建设清单</a>
+        <a href="../index.html#feedback">纠错与建议</a>
+      </nav>
+      <span>内容为个人独立整理的行业通识，不代表任何厂商或机构；厂商名单仅作举例，不构成选型建议。</span>
+    </footer>
+  </div>
+</div>
+
+<!-- ============ 详情抽屉 ============ -->
+<div class="drawer-scrim" data-close-drawer></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="系统详情">
+  <div class="drawer-head">
+    <div class="drawer-heading">
+      <p class="kicker-s" id="drawerKicker">SYSTEM</p>
+      <h2 id="drawerTitle">—</h2>
+    </div>
+    <button class="icon-btn" data-close-drawer aria-label="关闭">
+      <svg viewBox="0 0 24 24" class="ic"><use href="#i-x"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../data/atlas.js"></script>
+<script src="mock.js"></script>
+<script src="api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

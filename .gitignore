@@ -1,0 +1,25 @@
+# IDE
+.vscode/
+.kilo/
+.kilocode/
+
+# TRAE runtime caches — keep .trae/skills/
+.trae-html-share-packages/
+.trae/**/cache/
+.trae/**/log/
+.trae/**/history/
+
+# Screenshots (browser testing artifacts)
+.screenshots/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db

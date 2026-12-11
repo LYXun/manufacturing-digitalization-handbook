@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>中型离散制造数字化落地实施方案</title>
+<meta name="description" content="面向中型离散制造（多品种小批量）的数字化主链路落地实施方案：诊断、目标指标、范围边界、目标架构、数据地基、四阶段路线、场景穿行、组织治理、切换与验收、风险与投入。">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312181a'/%3E%3Cpath d='M6 25h20M8 25V15l6 4v-4l6 4V9h4v16' fill='none' stroke='%23bf4423' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body data-site="plan">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="i-info"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></g>
+    <g id="i-alert"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></g>
+    <g id="i-check"><path d="M20 6 9 17l-5-5"/></g>
+    <g id="i-print"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></g>
+    <g id="i-layers"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></g>
+    <g id="i-branch"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></g>
+    <g id="i-target"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></g>
+    <g id="i-db"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></g>
+    <g id="i-users"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></g>
+    <g id="i-shield"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></g>
+    <g id="i-clock"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></g>
+    <g id="i-file"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h5"/><path d="M8 13h8"/><path d="M8 17h5"/></g>
+    <g id="i-arrow"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+  </defs>
+</svg>
+
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="site-brand" href="../index.html">
+      <span class="site-mark">MD</span>
+      <span class="site-bt"><strong>制造业数字化手册</strong><em>MANUFACTURING DIGITAL HANDBOOK</em></span>
+    </a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a data-nav="home" href="../index.html">首页</a>
+      <a data-nav="atlas" href="../factory-software-atlas/index.html">系统图谱</a>
+      <a data-nav="plan" href="../implementation-plan/index.html">实施方案</a>
+      <a data-nav="industry" href="../industry/index.html">行业版</a>
+      <a data-nav="tools" href="../tools/index.html">建设清单</a>
+    </nav>
+    <span class="site-badge">静态站点 · 离线可用</span>
+  </div>
+</header>
+
+<!-- ================= 左侧目录 ================= -->
+<aside class="rail">
+  <div class="rail-brand">
+    <span class="rail-kicker">IMPLEMENTATION PLAN</span>
+    <strong>中型离散制造<br>数字化落地实施方案</strong>
+    <span>ERP · APS · MES · WMS · QMS</span>
+  </div>
+
+  <nav class="toc" id="toc" aria-label="目录">
+    <a href="#sec0"><em>00</em>一页速览</a>
+    <a href="#sec1"><em>01</em>现状诊断</a>
+    <a href="#sec2"><em>02</em>目标与验收指标</a>
+    <a href="#sec3"><em>03</em>范围与边界</a>
+    <a href="#sec4"><em>04</em>目标架构与集成</a>
+    <a href="#sec5"><em>05</em>数据地基</a>
+    <a href="#sec6"><em>06</em>实施路线与门禁</a>
+    <a href="#tasks" class="toc-sub"><em>└</em>按周任务分解</a>
+    <a href="#sec7"><em>07</em>关键场景穿行测试</a>
+    <a href="#sec8"><em>08</em>项目组织与治理</a>
+    <a href="#sec9"><em>09</em>上线切换与护航</a>
+    <a href="#sec10"><em>10</em>验收标准</a>
+    <a href="#sec11"><em>11</em>风险登记册</a>
+    <a href="#sec12"><em>12</em>投入结构</a>
+    <a href="#sec13"><em>13</em>附录：上线检查清单</a>
+  </nav>
+
+  <div class="rail-foot">
+    <p>本方案与《工厂软件图谱》配套使用：系统定位、边界与术语以图谱为准，本文只讲怎么落地。</p>
+    <div class="progress-wrap">
+      <div class="lbl"><span>上线检查清单</span><span id="progressText">0 / 24</span></div>
+      <div class="progress"><i id="progressBar"></i></div>
+    </div>
+  </div>
+</aside>
+
+<!-- ================= 正文 ================= -->
+<main class="doc">
+  <div class="doc-inner">
+
+    <header class="cover">
+      <div class="cover-meta">
+        <span>VERSION 1.2</span>
+        <span>2026-12-10</span>
+        <span>适用：200~1000 人 · 多品种小批量</span>
+        <span>密级：内部</span>
+      </div>
+      <h1>主链路落地实施方案
+        <small>从诊断到稳态：一张可执行、可验收、可回退的工程路线</small>
+      </h1>
+      <p class="sub">这是给<strong>中型离散制造工厂</strong>的实施方案：ERP、APS、MES、WMS、QMS 一次规划、分阶段落地。它不讨论“有哪些软件”，而是回答四个问题——<strong>先做什么、做到什么程度、谁负责、怎么判定成了</strong>。</p>
+
+      <div class="cover-grid">
+        <div class="cover-cell"><b>4</b><span>实施阶段 · 5 道门禁</span></div>
+        <div class="cover-cell"><b>15</b><span>关键集成接口</span></div>
+        <div class="cover-cell"><b>5</b><span>端到端穿行剧本</span></div>
+        <div class="cover-cell"><b>24</b><span>上线检查项</span></div>
+      </div>
+
+      <div class="cover-actions">
+        <button class="btn btn-dark" id="printBtn" type="button">
+          <svg viewBox="0 0 24 24" class="ic"><use href="#i-print"/></svg>打印 / 导出 PDF
+        </button>
+        <a class="btn" href="../factory-software-atlas/index.html">
+          <svg viewBox="0 0 24 24" class="ic"><use href="#i-layers"/></svg>查看配套系统图谱
+        </a>
+      </div>
+    </header>
+
+    <!-- ============ 00 一页速览 ============ -->
+    <section class="sec" id="sec0">
+      <div class="sec-head">
+        <span class="sec-no">00 / EXECUTIVE SUMMARY</span>
+        <h2>一页速览</h2>
+        <p>如果只读一页，读这一页。它决定了后面所有章节的取舍。</p>
+      </div>
+
+      <h3>这份方案要解决的三件事</h3>
+      <ul>
+        <li><span class="strong">账实一致</span>：库存、在制、工单三者对得上，成本与交付才有讨论基础。</li>
+        <li><span class="strong">计划与执行同语言</span>：一张工单从 ERP 到 APS 到 MES，字段口径一致，不需要人工翻译。</li>
+        <li><span class="strong">异常可被看见并闭环</span>：缺料、设备故障、质量问题在节拍内触发、有人响应、有记录可复盘。</li>
+      </ul>
+
+      <h3>四个阶段与五道门禁</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>阶段</th><th class="mono">周次</th><th>核心目标</th><th>门禁（不通过不进入下一阶段）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0 · 立项与诊断</td><td class="mono">W1–W4</td><td>锁定范围、目标与组织</td><td><span class="cell-tag tag-a">G0</span>范围与验收指标经发起人签字</td></tr>
+            <tr><td>1 · 数据地基 + ERP/条码</td><td class="mono">W5–W16</td><td>一物一码、账实一致、订单可查</td><td><span class="cell-tag tag-a">G1</span>主数据抽检 ≥99%，期初盘点差异 ≤1%</td></tr>
+            <tr><td>2 · MES/WMS 车间闭环</td><td class="mono">W17–W32</td><td>派工、报工、追溯、线边配送跑通</td><td><span class="cell-tag tag-a">G2</span>一条线连续 4 周无手工补录</td></tr>
+            <tr><td>3 · APS + QMS + 数据应用</td><td class="mono">W33–W44</td><td>有限产能排程、质量闭环、指标看板</td><td><span class="cell-tag tag-a">G3</span>排程采纳率 ≥85%，指标口径唯一</td></tr>
+            <tr><td>4 · 稳态与复制</td><td class="mono">W45–W52</td><td>去项目化、转运维、向第二条线复制</td><td><span class="cell-tag tag-a">G4</span>三级验收全部通过，运维交接完成</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout risk">
+        <svg viewBox="0 0 24 24" class="ic"><use href="#i-alert"/></svg>
+        <div><strong>失败通常不是选错软件，而是三件事没做：</strong>主数据没治就上线、把 MES 做成给老板看的报表、计划与执行各说各话。本方案把这三件事分别放在第 05、07、04 章作为硬门禁。</div>
+      </div>
+
+      <h3>五个成败前提</h3>
+      <div class="two-col">
+        <div class="mini-card">
+          <h4>1. 一把手给的是时间，不是口号</h4>
+          <p style="font-size:12.5px;margin:0">发起人每月主持一次指导委员会，能对范围与资源当场拍板。</p>
+        </div>
+        <div class="mini-card">
+          <h4>2. 每个系统都有业务 Owner</h4>
+          <p style="font-size:12.5px;margin:0">不是 IT 代管。业务 Owner 签字的需求，才允许排期。</p>
+        </div>
+        <div class="mini-card">
+          <h4>3. 先冻结流程，再固化系统</h4>
+          <p style="font-size:12.5px;margin:0">把“现在怎么干”写成一页纸，系统照着实现，而不是让软件迁就混乱。</p>
+        </div>
+        <div class="mini-card">
+          <h4>4. 指标只有一个权威源</h4>
+          <p style="font-size:12.5px;margin:0">准交率来自 ERP，OEE 来自设备采集，不允许两套数字并存。</p>
+        </div>
+        <div class="mini-card">
+          <h4>5. 每阶段必须有业务可见成果</h4>
+          <p style="font-size:12.5px;margin:0">超过 8 周看不到变化，项目就会在内部失去支持。</p>
+        </div>
+        <div class="mini-card">
+          <h4>6. 预留回退能力</h4>
+          <p style="font-size:12.5px;margin:0">切换前演练三次，回退条件写进方案，而不是事后解释。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 01 现状诊断 ============ -->
+    <section class="sec" id="sec1">
+      <div class="sec-head">
+        <span class="sec-no">01 / DIAGNOSIS</span>
+        <h2>现状诊断：先确认病灶，再开药</h2>
+        <p>诊断不靠问卷打分定生死，靠现场三件事：库房账实、车间流转单、设备停机记录。</p>
+      </div>
+
+      <h3>六维诊断表</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>维度</th><th>典型症状</th><th>真实根因</th><th>对应动作</th><th class="mono">分值</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>主数据</td><td>一物多码、图纸与 BOM 对不上、库位靠记</td><td>没有编码规则与唯一权威源</td><td>先做编码与清洗，再谈系统</td><td class="mono">0–3</td></tr>
+            <tr><td>计划</td><td>交期靠拍、插单靠吼、周计划天天改</td><td>无标准工时与设备能力数据</td><td>工时实测 + 有限产能排程</td><td class="mono">0–3</td></tr>
+            <tr><td>执行</td><td>报工班后补、在制靠找、进度靠问</td><td>报工点太多或没有约束</td><td>工序级扫码报工，减到最少动作</td><td class="mono">0–3</td></tr>
+            <tr><td>物料</td><td>账实不符、齐套靠人核、线边堆积</td><td>无批次与库位管理，无齐套检查</td><td>条码 + WMS + 齐套规则</td><td class="mono">0–3</td></tr>
+            <tr><td>质量</td><td>追溯靠回忆、客诉反复、检验记录补填</td><td>检验与工单脱节，无冻结机制</td><td>QMS 绑定工序，不合格联动冻结</td><td class="mono">0–3</td></tr>
+            <tr><td>设备</td><td>停机原因随手填、保养计划不执行</td><td>无采集、无责任闭环</td><td>关键设备联网 + EAM 点检</td><td class="mono">0–3</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>六维各 0–3 分，合计 18 分。<span class="strong">低于 6 分</span>：先补地基，不建议直接上 MES；<span class="strong">6–11 分</span>：按本方案执行；<span class="strong">12 分以上</span>：可直接从阶段 2 起步，把资源投向 APS 与数据应用。</p>
+
+      <h3>现场必看的三件事</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>看什么</th><th>怎么看</th><th>判断标准</th></tr></thead>
+          <tbody>
+            <tr><td>库房账实</td><td>随机抽 20 个 SKU，现场盘点与系统/台账比对</td><td>差异超过 3 个，先把 WMS 与条码排到第一位</td></tr>
+            <tr><td>车间流转单</td><td>跟一张真实工单走完全程，记录每次交接</td><td>同一数据被抄写 3 次以上，就是集成需求</td></tr>
+            <tr><td>设备停机记录</td><td>取最近一个月停机表，看原因分类与填写人</td><td>原因全是“其他/故障”，说明采集与责任都没建立</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn">
+        <svg viewBox="0 0 24 24" class="ic"><use href="#i-alert"/></svg>
+        <div><strong>诊断产出物必须是一页纸：</strong>三条最痛的现状、三个可量化目标、一条明确的不做清单。超过一页，就不会有人看第二遍。</div>
+      </div>
+    </section>
+
+    <!-- ============ 02 目标与验收指标 ============ -->
+    <section class="sec" id="sec2">
+      <div class="sec-head">
+        <span class="sec-no">02 / TARGETS</span>
+        <h2>目标与验收指标</h2>
+        <p>指标不是越多越好。八个指标足够管住一条主链路，关键是每个都有唯一口径与责任人。</p>
+      </div>
+
+      <!-- 指标卡由 ../data/metrics.js 渲染（全站唯一指标库），改数据即改全站 -->
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="callout note">
+        <svg viewBox="0 0 24 24" class="ic"><use href="#i-info"/></svg>
+        <div><strong>口径纪律：</strong>每个指标在《指标定义卡》上写清公式、数据源系统、统计频率、责任人与取数 SQL 位置。出现第二个口径时，以定义卡为准，另一处必须下线。</div>
+      </div>
+
+      <h3>指标怎么用，而不是怎么填</h3>
+      <ul>
+        <li><span class="strong">周会看趋势，不看单点</span>：连续三周恶化才启动专题，避免被单日波动带偏。</li>
+        <li><span class="strong">指标必须能追到动作</span>：齐套率低 → 看缺料 TOP5 物料 → 对应采购/替代料动作。</li>
+        <li><span class="strong">不考核采集不到的数据</span>：先让数据可信，再纳入考核，否则一定被“优化”。</li>
+      </ul>
+    </section>
+
+    <!-- ============ 03 范围与边界 ============ -->
+    <section class="sec" id="sec3">
+      <div class="sec-head">
+        <span class="sec-no">03 / SCOPE</span>
+        <h2>范围与边界：写清楚不做什么</h2>
+        <p>范围蔓延是这类项目的第一杀手。把“不做”写进方案并让发起人签字，比写十页愿景有用。</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>类别</th><th>范围</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="cell-tag tag-t">做</span></td>
+              <td>ERP 销售/采购/库存/生产/成本；条码与主数据；MES 派工报工追溯；WMS 收发货与线边；QMS 检验与不合格；APS 有限产能排程；经营看板</td>
+              <td>主链路一次规划、分批上线，接口同步建设</td>
+            </tr>
+            <tr>
+              <td><span class="cell-tag tag-b">二期</span></td>
+              <td>EAM 深化（预测性维护）、EMS 能源、SRM 协同、数字孪生、AI 质检</td>
+              <td>需在主链路稳态后，按场景收益排序启动</td>
+            </tr>
+            <tr>
+              <td><span class="cell-tag">不做</span></td>
+              <td>自研数据库与中间件、替换 DCS/PLC、全厂三维建模、一次性覆盖所有车间</td>
+              <td>这些要么不属于 IT 主责，要么投入产出不成立</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>MVP 的边界要具体到一个车间</h3>
+      <p>第一阶段只做<span class="strong">一条产线、三类主力物料、五道关键工序</span>。选线原则：订单量稳定、工艺相对标准、班组长愿意配合。跑通后再复制，复制成本会下降一半以上。</p>
+
+      <div class="two-col">
+        <div class="mini-card">
+          <h4>业务边界</h4>
+          <ul>
+            <li>生产计划归口：计划部（唯一排产权）</li>
+            <li>工单与报工归口：制造部</li>
+            <li>检验判定归口：质量部（有冻结权）</li>
+            <li>主数据归口：数据管家（跨部门）</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>系统边界</h4>
+          <ul>
+            <li>ERP 是订单、库存、成本的唯一权威源</li>
+            <li>MES 是工单执行与在制的唯一权威源</li>
+            <li>WMS 是库位与批次库存的唯一权威源</li>
+            <li>APS 只输出建议排程，发布权在计划部</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <svg viewBox="0 0 24 24" class="ic"><use href="#i-alert"/></svg>
+        <div><strong>四个“唯一”必须在项目启动会上逐条确认。</strong> 只要出现两个系统都声称自己管库存，后面的所有对账工作都会变成扯皮。</div>
+      </div>
+    </section>
+
+    <!-- ============ 04 目标架构 ============ -->
+    <section class="sec" id="sec4">
+      <div class="sec-head">
+        <span class="sec-no">04 / ARCHITECTURE</span>
+        <h2>目标架构与集成</h2>
+        <p>架构按 ISA-95 分层，但真正决定成败的是横线的数量：每多一条点对点接口，未来就多一处无人负责的故障点。</p>
+      </div>
+
+      <div class="arch">
+        <div class="arch-row">
+          <div class="arch-code"><b>L4</b>经营管理</div>
+          <div class="arch-sys">
+            <span class="sys-chip core">ERP</span>
+            <span class="sys-chip">SCM</span>
+            <span class="sys-chip">SRM</span>
+            <span class="sys-chip">CRM</span>
+            <span class="sys-chip">财务成本</span>
+            <span class="sys-chip">HRM</span>
+          </div>
+        </div>
+        <div class="arch-flow">↓ 工单 / 物料需求　　　　↑ 报工 / 消耗 / 成本</div>
+        <div class="arch-row key">
+          <div class="arch-code"><b>L3</b>制造运营</div>
+          <div class="arch-sys">
+            <span class="sys-chip core">MES</span>
+            <span class="sys-chip core">WMS</span>
+            <span class="sys-chip core">APS</span>
+            <span class="sys-chip core">QMS</span>
+            <span class="sys-chip">EAM</span>
+            <span class="sys-chip">Andon</span>
+          </div>
+        </div>
+        <div class="arch-flow">↓ 采集指令 / 参数　　　↑ 状态 / 计数 / 报警</div>
+        <div class="arch-row">
+          <div class="arch-code"><b>L2</b>监控采集</div>
+          <div class="arch-sys">
+            <span class="sys-chip ot">SCADA</span>
+            <span class="sys-chip ot">MDC</span>
+            <span class="sys-chip ot">边缘网关</span>
+            <span class="sys-chip ot">条码 / RFID</span>
+            <span class="sys-chip ot">机器视觉</span>
+          </div>
+        </div>
+        <div class="arch-flow">↓ 控制指令　　　↑ 点位 / 信号</div>
+        <div class="arch-row">
+          <div class="arch-code"><b>L1</b>控制</div>
+          <div class="arch-sys">
+            <span class="sys-chip">PLC</span>
+            <span class="sys-chip">机器人</span>
+            <span class="sys-chip">CNC</span>
+          </div>
+        </div>
+        <div class="arch-flow">↓</div>
+        <div class="arch-row">
+          <div class="arch-code"><b>L0</b>现场设备</div>
+          <div class="arch-sys">
+            <span class="sys-chip">产线</span>
+            <span class="sys-chip">机床</span>
+            <span class="sys-chip">仪表</span>
+            <span class="sys-chip">立库</span>
+          </div>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="lg-core"></i>本次重点建设</span>
+        <span><i class="lg-ot"></i>采集与识别</span>
+        <span><i class="lg-base"></i>既有或设备侧</span>
+      </div>
+
+      <h3>五条集成原则</h3>
+      <ol>
+        <li><span class="strong">主数据单向分发</span>：从权威源分发到各系统，禁止双向同步。</li>
+        <li><span class="strong">业务单据走接口，报表走数仓</span>：不要让 BI 直接压业务库。</li>
+        <li><span class="strong">所有接口幂等 + 可对账</span>：重复推送不产生重复单据，日终有对账报表。</li>
+        <li><span class="strong">失败必须可见</span>：接口失败进死信队列并告警，不允许静默丢数据。</li>
+        <li><span class="strong">点对点不超过 15 条</span>：超过就引入集成平台，而不是继续拉线。</li>
+      </ol>
+
+      <h3>关键接口清单（15 条）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>接口</th><th>方式</th><th>频率</th><th>关键字段</th><th>失败处理</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono">01</td><td>ERP → MES 工单与工艺</td><td>API</td><td>实时</td><td>工单号、物料、数量、工序、计划时间</td><td>重试 3 次 + 告警，进死信队列</td></tr>
+            <tr><td class="mono">02</td><td>MES → ERP 报工与领料</td><td>API</td><td>5 分钟</td><td>工单号、工序、完成数、工时、批次</td><td>幂等键 + 日对账</td></tr>
+            <tr><td class="mono">03</td><td>ERP → WMS 到货 / 发货通知</td><td>API</td><td>实时</td><td>单据号、供应商、物料、数量</td><td>失败转人工待办</td></tr>
+            <tr><td class="mono">04</td><td>WMS → ERP 出入库凭证</td><td>API</td><td>5 分钟</td><td>单据号、批次、数量、库位</td><td>日对账 + 差异清单</td></tr>
+            <tr><td class="mono">05</td><td>MES → WMS 领料 / 补料</td><td>API</td><td>实时</td><td>工单、物料、需求时间、线边库位</td><td>缺料预警，不阻塞报工</td></tr>
+            <tr><td class="mono">06</td><td>ERP → APS 订单 / 库存 / 日历</td><td>API</td><td>每小时</td><td>订单行、交期、可用库存、班次日历</td><td>本地缓存兜底</td></tr>
+            <tr><td class="mono">07</td><td>APS → MES 工序排程</td><td>API</td><td>事件 / 每小时</td><td>工单、工序、设备、开始结束时间</td><td>版本号防止覆盖</td></tr>
+            <tr><td class="mono">08</td><td>MES → APS 实际进度</td><td>API</td><td>15 分钟</td><td>工单、工序、完成量、状态</td><td>延迟超阈值告警</td></tr>
+            <tr><td class="mono">09</td><td>PLM → ERP/MES BOM 与工艺变更</td><td>API / 文件</td><td>事件</td><td>BOM 版本、工艺版本、生效日期</td><td>变更单签收确认</td></tr>
+            <tr><td class="mono">10</td><td>MES → QMS 检验任务</td><td>API</td><td>实时</td><td>工单、工序、检验项、抽样方案</td><td>超时未检提醒</td></tr>
+            <tr><td class="mono">11</td><td>QMS → WMS 冻结 / 放行</td><td>API</td><td>实时</td><td>批次、判定结果、冻结范围</td><td>双人确认 + 操作留痕</td></tr>
+            <tr><td class="mono">12</td><td>SCADA/MDC → MES 设备状态与参数</td><td>OPC UA / MQTT</td><td>秒级</td><td>设备号、状态、计数、工艺参数</td><td>边缘缓存 ≥7 天，断网续传</td></tr>
+            <tr><td class="mono">13</td><td>MES/SCADA → EAM 运行与故障</td><td>API</td><td>分钟级</td><td>设备号、故障码、起止时间</td><td>人工补录入口</td></tr>
+            <tr><td class="mono">14</td><td>各系统 → BI 指标数据</td><td>数仓视图</td><td>小时 / 日</td><td>指标编码、维度、值、口径版本</td><td>口径校验 + 异常阻断</td></tr>
+            <tr><td class="mono">15</td><td>MDM → 全系统 主数据分发</td><td>API</td><td>事件</td><td>物料、供应商、客户、设备、组织</td><td>版本 + 回滚 + 分发回执</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ 05 数据地基 ============ -->
+    <section class="sec" id="sec5">
+      <div class="sec-head">
+        <span class="sec-no">05 / DATA FOUNDATION</span>
+        <h2>数据地基：先治理，再上线</h2>
+        <p>数据治理不是“清洗 Excel”，而是建立一套可持续的规则与责任人。地基不牢，后面每个系统都要返工。</p>
+      </div>
+
+      <h3>编码规则（一次定死，改一次代价极高）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>对象</th><th>规则</th><th>示例</th><th>权威源</th><th>责任人</th></tr></thead>
+          <tbody>
+            <tr><td>物料</td><td class="mono">M + 大类2位 + 流水5位</td><td class="mono">M01-00123</td><td>MDM</td><td>数据管家</td></tr>
+            <tr><td>工序</td><td class="mono">OP + 3位序号</td><td class="mono">OP030</td><td>PLM / CAPP</td><td>工艺工程师</td></tr>
+            <tr><td>工位</td><td class="mono">WS + 线体2位 + 序号2位</td><td class="mono">WS-A-05</td><td>MES</td><td>车间主任</td></tr>
+            <tr><td>设备</td><td class="mono">EQ + 类型2位 + 3位序号</td><td class="mono">EQ-CN-012</td><td>EAM</td><td>设备经理</td></tr>
+            <tr><td>库位</td><td class="mono">区1位-排2位-列2位-层1位</td><td class="mono">A-03-05-2</td><td>WMS</td><td>仓储主管</td></tr>
+            <tr><td>人员</td><td class="mono">工号6位 + 岗位码</td><td class="mono">100237 / OP30</td><td>HRM</td><td>人事经理</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>BOM 三口径必须一次讲清</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>口径</th><th>内容</th><th>责任人</th><th>使用方</th><th>变更触发</th></tr></thead>
+          <tbody>
+            <tr><td><span class="cell-tag tag-t">EBOM</span>设计</td><td>按功能结构组织的设计物料清单</td><td>设计工程师</td><td>PLM、CAE</td><td>设计变更 ECN</td></tr>
+            <tr><td><span class="cell-tag tag-a">MBOM</span>制造</td><td>按工艺路线与工位组织的制造清单，含替代料</td><td>工艺工程师</td><td>ERP、MES、APS</td><td>工艺变更 / 替代料审批</td></tr>
+            <tr><td><span class="cell-tag tag-b">SBOM</span>成本</td><td>按成本核算口径归集的清单与价格</td><td>成本会计</td><td>ERP、BI</td><td>价格更新 / 成本重算</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>主数据治理六步</h3>
+      <ol>
+        <li><span class="strong">定规则</span>：编码、命名、单位、属性字段，一页纸发文。</li>
+        <li><span class="strong">清洗存量</span>：去重、合并、补全、停用无效码，输出《物料清洗台账》。</li>
+        <li><span class="strong">定权威源</span>：每个数据域只能有一个源头系统。</li>
+        <li><span class="strong">建流程</span>：新增/变更走申请单，数据管家审核后分发。</li>
+        <li><span class="strong">分发与回执</span>：接口下发到各系统，未回执的进入待办。</li>
+        <li><span class="strong">持续抽检</span>：每月抽检 50 条，准确率低于 99% 触发专项。</li>
+      </ol>
+
+      <div class="callout risk">
+        <svg viewBox="0 0 24 24" class="ic"><use href="#i-alert"/></svg>
+        <div><strong>硬门禁 G1：</strong>物料主数据抽检 ≥99%、期初盘点差异 ≤1%、BOM 与工艺路线版本冻结，三项缺一不可。不达标就上线，等于把混乱自动化，而且以后每次改都要付出双倍代价。</div>
+      </div>
+    </section>
+
+    <!-- ============ 06 实施路线 ============ -->
+    <section class="sec" id="sec6">
+      <div class="sec-head">
+        <span class="sec-no">06 / ROADMAP</span>
+        <h2>实施路线与门禁</h2>
+        <p>每阶段都有明确的退出标准。门禁不是形式，它是防止“带病上线”的唯一机制。</p>
+      </div>
+
+      <div class="roadmap">
+        <div class="phase">
+          <div class="phase-head"><span class="phase-week">W1–W4</span><h3>阶段 0 · 立项与诊断</h3></div>
+          <p class="phase-goal">把范围、目标、组织、预算四件事定下来，避免边做边改。</p>
+          <div class="phase-grid">
+            <div class="phase-cell"><span class="lbl">主要工作</span>六维诊断、现场三看、范围与 MVP 定义、指标基线采集、供应商初筛</div>
+            <div class="phase-cell"><span class="lbl">交付物</span>《诊断一页纸》《范围与边界清单》《指标定义卡》《项目章程》</div>
+            <div class="phase-cell"><span class="lbl">投入</span>内部为主，外部顾问 5–8 人日</div>
+            <div class="phase-cell"><span class="lbl">退出标准</span>发起人签字确认范围与八个指标目标</div>
+          </div>
+          <span class="gate"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg>G0 · 立项通过</span>
+        </div>
+
+        <div class="phase">
+          <div class="phase-head"><span class="phase-week">W5–W16</span><h3>阶段 1 · 数据地基 + ERP / 条码</h3></div>
+          <p class="phase-goal">让账实一致、一物一码、订单可查。这是后面所有阶段的地基。</p>
+          <div class="phase-grid">
+            <div class="phase-cell"><span class="lbl">主要工作</span>编码规则发布、物料清洗、条码与 PDA 上线、ERP 主流程切换、期初盘点</div>
+            <div class="phase-cell"><span class="lbl">交付物</span>编码手册、清洗台账、条码作业指导书、期初盘点报告</div>
+            <div class="phase-cell"><span class="lbl">投入</span>高：数据人力 + 实施顾问 + 硬件（扫码枪 / 标签）</div>
+            <div class="phase-cell"><span class="lbl">退出标准</span>主数据 ≥99%、盘点差异 ≤1%、ERP 单据 100% 系统内流转</div>
+          </div>
+          <span class="gate"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg>G1 · 数据与账实验收</span>
+        </div>
+
+        <div class="phase current">
+          <div class="phase-head"><span class="phase-week">W17–W32</span><h3>阶段 2 · MES / WMS 车间闭环</h3><span class="cell-tag tag-a">关键阶段</span></div>
+          <p class="phase-goal">一条线跑通“派工—报工—检验—追溯—线边配送”，形成第一块业务成果。</p>
+          <div class="phase-grid">
+            <div class="phase-cell"><span class="lbl">主要工作</span>工单模型设计、扫码报工、防错、批次追溯、WMS 收发货与线边库、Andon</div>
+            <div class="phase-cell"><span class="lbl">交付物</span>工单与工序主数据、MES 配置文档、追溯演练报告、线边配送方案</div>
+            <div class="phase-cell"><span class="lbl">投入</span>高：顾问 + 车间骨干 + 设备联网</div>
+            <div class="phase-cell"><span class="lbl">退出标准</span>试点线连续 4 周无手工补录；追溯 2 小时内可完成正反向查询</div>
+          </div>
+          <span class="gate"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg>G2 · 车间闭环验收</span>
+        </div>
+
+        <div class="phase">
+          <div class="phase-head"><span class="phase-week">W33–W44</span><h3>阶段 3 · APS + QMS + 数据应用</h3></div>
+          <p class="phase-goal">从“记录得准”走到“排得合理、质量可控、看得清”。</p>
+          <div class="phase-grid">
+            <div class="phase-cell"><span class="lbl">主要工作</span>标准工时复核、有限产能排程、插单重排规则、SPC 与不合格闭环、经营看板</div>
+            <div class="phase-cell"><span class="lbl">交付物</span>排程规则说明书、工时库、质量闭环流程、指标看板与口径文档</div>
+            <div class="phase-cell"><span class="lbl">投入</span>中高：APS 顾问 + 计划部深度参与</div>
+            <div class="phase-cell"><span class="lbl">退出标准</span>排程采纳率 ≥85%，插单重排 ≤4 小时，看板口径无冲突</div>
+          </div>
+          <span class="gate"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg>G3 · 计划与质量验收</span>
+        </div>
+
+        <div class="phase">
+          <div class="phase-head"><span class="phase-week">W45–W52</span><h3>阶段 4 · 稳态与复制</h3></div>
+          <p class="phase-goal">去项目化：把系统交给运维与业务，把方法复制到第二条线。</p>
+          <div class="phase-grid">
+            <div class="phase-cell"><span class="lbl">主要工作</span>三级验收、运维交接、SOP 固化、第二条线复制评估、二期场景排序</div>
+            <div class="phase-cell"><span class="lbl">交付物</span>验收报告、运维手册、培训档案、二期建议书</div>
+            <div class="phase-cell"><span class="lbl">投入</span>中：内部为主，顾问逐步退出</div>
+            <div class="phase-cell"><span class="lbl">退出标准</span>业务可独立操作与配置，问题响应进入 SLA</div>
+          </div>
+          <span class="gate"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg>G4 · 稳态验收</span>
+        </div>
+      </div>
+
+      <div class="callout note">
+        <svg viewBox="0 0 24 24" class="ic"><use href="#i-info"/></svg>
+        <div><strong>节奏纪律：</strong>每个阶段不超过 16 周，且必须有一个业务可见的成果。看不到变化的项目，会在第 5 个月失去内部支持——这比技术风险更致命。</div>
+      </div>
+
+      <h3 id="tasks" style="margin-top:32px">按周任务分解与 RACI</h3>
+      <p>上面是路线，这里是可执行层：阶段 1–4 的每一项都能直接派给一个人。<span class="strong">RACI 只写四个角色</span>——A 拍板、R 干活、C 被咨询、I 被告知。勾选状态保存在本机浏览器，可打印成周会跟踪表。</p>
+
+      <div class="task-progress">
+        <span>任务完成</span><b id="taskDone">0 / 25</b>
+        <i><em id="taskBar"></em></i>
+        <span>勾选只为跟踪，不代表验收</span>
+      </div>
+
+      <div class="task-phase" id="ph1">
+        <div class="task-phase-head"><span class="phase-week">W5–W16</span><strong>阶段 1 · 数据地基 + ERP / 条码</strong><span class="task-sum">7 项</span></div>
+        <div class="task-table">
+          <div class="task-row task-row-head"><span class="tw">周次</span><span class="tt">任务 / 交付物</span><span class="tr">RACI</span><span class="tc"></span></div>
+          <label class="task-row"><span class="tw">W5–W6</span><span class="tt">编码规则发布与宣贯：物料、库位、设备、供应商、客户<b class="td">交付物：编码手册 + 宣贯签到</b></span><span class="tr"><span class="rr"><b class="raci a">A</b>数据管家</span><span class="rr"><b class="raci r">R</b>IT</span><span class="rr"><b class="raci c">C</b>各车间</span><span class="rr"><b class="raci i">I</b>财务</span></span><span class="tc"><input type="checkbox" id="t1"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span></span></label>
+          <label class="task-row"><span class="tw">W6–W9</span><span class="tt">物料主数据清洗：去重、补属性、建立替代关系<b class="td">交付物：清洗台账（含处理结论）</b></span><span class="tr"><span class="rr"><b class="raci a">A</b>数据管家</span><span class="rr"><b class="raci r">R</b>车间数据员</span><span class="rr"><b class="raci c">C</b>采购</span></span><span class="tc"><input type="checkbox" id="t2"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span></span></label>
+          <label class="task-row"><span class="tw">W7–W9</span><span class="tt">BOM 与工艺路线版本冻结，变更流程生效<b class="td">交付物：BOM 冻结清单</b></span><span class="tr"><span class="rr"><b class="raci a">A</b>工艺部长</span><span class="rr"><b class="raci r">R</b>工艺员</span><span class="rr"><b class="raci c">C</b>MES 顾问</span></span><span class="tc"><input type="checkbox" id="t3"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span></span></label>
+          <label class="task-row"><span class="tw">W9–W11</span><span class="tt">条码体系、标签模板与 PDA 作业指导书<b class="td">交付物：条码作业指导书</b></span><span class="tr"><span class="rr"><b class="raci a">A</b>仓储经理</span><span class="rr"><b class="raci r">R</b>IT</span><span class="rr"><b class="raci i">I</b>车间</span></span><span class="tc"><input type="checkbox" id="t4"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span></span></label>
+          <label class="task-row"><span class="tw">W10–W14</span><span class="tt">ERP 主流程切换：订单→采购→入库→领料→报工→发货<b class="td">交付物：主流程配置文档</b></span><span class="tr"><span class="rr"><b class="raci a">A</b>财务总监</span><span class="rr"><b class="raci r">R</b>ERP 顾问</span><span class="rr"><b class="raci c">C</b>计划/采购</span></span><span class="tc"><input type="checkbox" id="t5"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span></span></label>
+          <label class="task-row"><span class="tw">W14–W16</span><span class="tt">期初盘点与双人复核，差异逐条定责处理<b class="td">交付物：期初盘点报告</b></span><span class="tr"><span class="rr"><b class="raci a">A</b>仓储经理</span><span class="rr"><b class="raci r">R</b>盘点组</span><span class="rr"><b class="raci c">C</b>财务</span></span><span class="tc"><input type="checkbox" id="t6"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span></span></label>
+          <label class="task-row"><span class="tw">W16</span><span class="tt"><strong>门禁 G1</strong>：主数据抽检 ≥99%、盘点差异 ≤1%<b class="td">交付物：抽检报告 + 签字页</b></span><span class="tr"><span class="rr"><b class="raci a">A</b>厂长</span><span class="rr"><b class="raci r">R</b>数据管家</span></span><span class="tc"><input type="checkbox" id="t7"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span></span></label>
+        </div>
+      </div>
+
+      <div class="task-phase" id="ph2">
+        <div class="task-phase-head"><span class="phase-week">W17–W32</span><strong>阶段 2 · MES / WMS 车间闭环</strong><span class="task-sum">7 项</span></div>
+        <div class="task-table">
+          <div class="task-row task-row-head"><span class="tw">周次</span><span class="tt">任务 / 交付物</span><span class="tr">RACI</span><span class="tc"></span></div>
+          <label class="task-row"><span class="tw">W17–W19</span><span class="tt">工单与工序模型设计，字段口径一次钉死<b class="td">交付物：工单模型说明书</b></span><span class="tr"><span class="rr"><b class="raci a">A</b>制造总监</span><span class="rr"><b class="raci r">R</b>MES 顾问</span><span class="rr"><b class="raci c">C</b>工艺/计划</span></span><span class="tc"><input type="checkbox" id="t8"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span></span></label>
+          <label class="task-row"><span class="tw">W19–W23</span><span class="tt">试点线扫码报工与防错，报工点减到最少<b class="td">交付物：报工作业指导书</b></span><span class="tr"><span class="rr"><b class="raci a">A</b>车间主任</span><span class="rr"><b class="raci r">R</b>MES 顾问</span><span class="rr"><b class="raci c">C</b>班组长</span></span><span class="tc"><input type="checkbox" id="t9"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span></span></label>
+          <label class="task-row"><span class="tw">W21–W25</span><span class="tt">WMS 收发货、库位与线边库、齐套检查<b class="td">交付物：线边配送方案</b></span><span class="tr"><span class="rr"><b class="raci a">A</b>仓储经理</span><span class="rr"><b class="raci r">R</b>WMS 顾问</span><span class="rr"><b class="raci c">C</b>计划</span></span><span class="tc"><input type="checkbox" id="t10"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span></span></label>
+          <label class="task-row"><span class="tw">W24–W27</span><span class="tt">批次追溯正反向演练，2 小时内出完整链路<b class="td">交付物：追溯演练报告</b></span><span class="tr"><span class="rr"><b class="raci a">A</b>质量经理</span><span class="rr"><b class="raci r">R</b>MES 顾问</span><span class="rr"><b class="raci i">I</b>客户质量</span></span><span class="tc"><input type="checkbox" id="t11"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span></span></label>
+          <label class="task-row"><span class="tw">W26–W29</span><span class="tt">Andon 上线与异常响应责任矩阵，明确到分钟级<b class="td">交付物：异常响应矩阵</b></span><span class="tr"><span class="rr"><b class="raci a">A</b>制造总监</span><span class="rr"><b class="raci r">R</b>车间主任</span><span class="rr"><b class="raci c">C</b>设备/质量</span></span><span class="tc"><input type="checkbox" id="t12"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span></span></label>
+          <label class="task-row"><span class="tw">W29–W32</span><span class="tt">试点线连续 4 周运行，跟踪手工补录次数<b class="td">交付物：稳定运行记录</b></span><span class="tr"><span class="rr"><b class="raci a">A</b>车间主任</span><span class="rr"><b class="raci r">R</b>班组长</span><span class="rr"><b class="raci i">I</b>PMO</span></span><span class="tc"><input type="checkbox" id="t13"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span></span></label>
+          <label class="task-row"><span class="tw">W32</span><span class="tt"><strong>门禁 G2</strong>：追溯达标 + 连续 4 周无手工补录<b class="td">交付物：验收签字页</b></span><span class="tr"><span class="rr"><b class="raci a">A</b>厂长</span><span class="rr"><b class="raci r">R</b>制造总监</span></span><span class="tc"><input type="checkbox" id="t14"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span></span></label>
+        </div>
+      </div>
+
+      <div class="task-phase" id="ph3">
+        <div class="task-phase-head"><span class="phase-week">W33–W44</span><strong>阶段 3 · APS + QMS + 数据应用</strong><span class="task-sum">6 项</span></div>
+        <div class="task-table">
+          <div class="task-row task-row-head"><span class="tw">周次</span><span class="tt">任务 / 交付物</span><span class="tr">RACI</span><span class="tc"></span></div>
+          <label class="task-row"><span class="tw">W33–W35</span><span class="tt">标准工时实测复核，建立可用工时库<b class="td">交付物：工时库（含测时记录）</b></span><span class="tr"><span class="rr"><b class="raci a">A</b>工艺部长</span><span class="rr"><b class="raci r">R</b>IE 工程师</span><span class="rr"><b class="raci c">C</b>车间</span></span><span class="tc"><input type="checkbox" id="t15"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span></span></label>
+          <label class="task-row"><span class="tw">W35–W39</span><span class="tt">有限产能排程建模：设备能力、工装、换型约束<b class="td">交付物：排程规则说明书</b></span><span class="tr"><span class="rr"><b class="raci a">A</b>计划部长</span><span class="rr"><b class="raci r">R</b>APS 顾问</span><span class="rr"><b class="raci c">C</b>设备/工艺</span></span><span class="tc"><input type="checkbox" id="t16"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span></span></label>
+          <label class="task-row"><span class="tw">W37–W40</span><span class="tt">插单重排规则与交期承诺机制<b class="td">交付物：插单处置规则</b></span><span class="tr"><span class="rr"><b class="raci a">A</b>计划部长</span><span class="rr"><b class="raci r">R</b>APS 顾问</span><span class="rr"><b class="raci c">C</b>销售</span></span><span class="tc"><input type="checkbox" id="t17"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span></span></label>
+          <label class="task-row"><span class="tw">W38–W41</span><span class="tt">SPC 与不合格闭环：检验结果能反向冻结库存与在制<b class="td">交付物：质量闭环流程</b></span><span class="tr"><span class="rr"><b class="raci a">A</b>质量经理</span><span class="rr"><b class="raci r">R</b>QMS 顾问</span><span class="rr"><b class="raci i">I</b>采购/仓储</span></span><span class="tc"><input type="checkbox" id="t18"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span></span></label>
+          <label class="task-row"><span class="tw">W41–W43</span><span class="tt">经营看板与指标口径核对：一个数只允许一个源<b class="td">交付物：指标看板与口径文档</b></span><span class="tr"><span class="rr"><b class="raci a">A</b>财务总监</span><span class="rr"><b class="raci r">R</b>数据组</span><span class="rr"><b class="raci c">C</b>各部门</span></span><span class="tc"><input type="checkbox" id="t19"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span></span></label>
+          <label class="task-row"><span class="tw">W44</span><span class="tt"><strong>门禁 G3</strong>：排程采纳率 ≥85%，指标口径无冲突<b class="td">交付物：验收签字页</b></span><span class="tr"><span class="rr"><b class="raci a">A</b>厂长</span><span class="rr"><b class="raci r">R</b>计划部长</span></span><span class="tc"><input type="checkbox" id="t20"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span></span></label>
+        </div>
+      </div>
+
+      <div class="task-phase" id="ph4">
+        <div class="task-phase-head"><span class="phase-week">W45–W52</span><strong>阶段 4 · 稳态与复制</strong><span class="task-sum">5 项</span></div>
+        <div class="task-table">
+          <div class="task-row task-row-head"><span class="tw">周次</span><span class="tt">任务 / 交付物</span><span class="tr">RACI</span><span class="tc"></span></div>
+          <label class="task-row"><span class="tw">W45–W47</span><span class="tt">三级验收（功能 / 业务 / 管理），遗留问题清零<b class="td">交付物：验收报告</b></span><span class="tr"><span class="rr"><b class="raci a">A</b>厂长</span><span class="rr"><b class="raci r">R</b>PMO</span><span class="rr"><b class="raci c">C</b>各业务 Owner</span></span><span class="tc"><input type="checkbox" id="t21"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span></span></label>
+          <label class="task-row"><span class="tw">W47–W49</span><span class="tt">运维交接：监控、备份、变更流程、问题 SLA<b class="td">交付物：运维手册</b></span><span class="tr"><span class="rr"><b class="raci a">A</b>IT 总监</span><span class="rr"><b class="raci r">R</b>运维组</span><span class="rr"><b class="raci i">I</b>业务部门</span></span><span class="tc"><input type="checkbox" id="t22"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span></span></label>
+          <label class="task-row"><span class="tw">W48–W50</span><span class="tt">SOP 固化与分层培训档案，关键用户考核<b class="td">交付物：培训档案</b></span><span class="tr"><span class="rr"><b class="raci a">A</b>各部门 Owner</span><span class="rr"><b class="raci r">R</b>HR</span><span class="rr"><b class="raci c">C</b>顾问</span></span><span class="tc"><input type="checkbox" id="t23"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span></span></label>
+          <label class="task-row"><span class="tw">W50–W52</span><span class="tt">第二条线复制评估与二期场景排序<b class="td">交付物：二期建议书</b></span><span class="tr"><span class="rr"><b class="raci a">A</b>厂长</span><span class="rr"><b class="raci r">R</b>PMO</span><span class="rr"><b class="raci c">C</b>IT/制造</span></span><span class="tc"><input type="checkbox" id="t24"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span></span></label>
+          <label class="task-row"><span class="tw">W52</span><span class="tt"><strong>门禁 G4</strong>：业务可独立操作与配置，问题响应进入 SLA<b class="td">交付物：交接确认页</b></span><span class="tr"><span class="rr"><b class="raci a">A</b>厂长</span><span class="rr"><b class="raci r">R</b>IT 总监</span></span><span class="tc"><input type="checkbox" id="t25"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span></span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 07 场景穿行 ============ -->
+    <section class="sec" id="sec7">
+      <div class="sec-head">
+        <span class="sec-no">07 / SCENARIO WALKTHROUGH</span>
+        <h2>关键场景穿行测试</h2>
+        <p>功能清单验不出问题，端到端剧本才能。每条剧本都要在 UAT 环境跑通，并留下签字记录。</p>
+      </div>
+
+      <div class="scenario">
+        <div class="scenario-head"><span class="scenario-no">S1</span><h3>急单插单</h3><span class="who">主责：计划部</span></div>
+        <div class="scenario-body">
+          <ol class="steps">
+            <li>销售在 ERP 录入急单，交期承诺触发 ATP 检查，未满足则标记“需评审”。</li>
+            <li>计划部在 APS 插入订单，系统按设备能力、物料齐套、工装约束给出三套方案与交期影响。</li>
+            <li>计划部选定方案并发布，APS 生成新版排程，旧版本自动失效并留痕。</li>
+            <li>MES 接收新排程，未开工工单自动调整，已开工工单提示“是否打断”，由车间确认。</li>
+            <li>受影响订单的销售在 ERP 收到交期变更通知，客户承诺同步更新。</li>
+          </ol>
+          <div class="accept"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg><span>验收点：从录单到排程发布 ≤4 小时；受影响的 3 个订单交期全部可见且有人确认。</span></div>
+        </div>
+      </div>
+
+      <div class="scenario">
+        <div class="scenario-head"><span class="scenario-no">S2</span><h3>缺料与齐套</h3><span class="who">主责：计划部 + 仓储</span></div>
+        <div class="scenario-body">
+          <ol class="steps">
+            <li>MES 按工单生成领料需求，WMS 按库位与批次分配，缺料项自动汇总。</li>
+            <li>齐套检查失败，工单状态置为“待料”，Andon 向计划与采购推送缺料清单。</li>
+            <li>采购在 ERP 查看在途与替代料建议，确认到货时间或启用替代料。</li>
+            <li>物料到货扫码入库，WMS 自动触发齐套重算，工单恢复“可开工”。</li>
+            <li>线边库按看板信号补料，配送任务推送到 PDA，扫码确认收料。</li>
+          </ol>
+          <div class="accept"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg><span>验收点：缺料 30 分钟内被看见；齐套状态与实物一致；线边补料有扫码记录。</span></div>
+        </div>
+      </div>
+
+      <div class="scenario">
+        <div class="scenario-head"><span class="scenario-no">S3</span><h3>质量异常与冻结</h3><span class="who">主责：质量部</span></div>
+        <div class="scenario-body">
+          <ol class="steps">
+            <li>IPQC 在 MES 触发检验任务，录入结果，超差项自动判定不合格。</li>
+            <li>QMS 生成不合格单，按规则冻结该批次在制、库存与已入库成品。</li>
+            <li>WMS 收到冻结指令，相关库位标记“禁止出库”，拣货任务自动阻断。</li>
+            <li>质量工程师发起 8D，责任工序与设备在 MES 中被标记，后续工单加严检验。</li>
+            <li>判定放行后，QMS 下发解冻指令，WMS 恢复可用，全过程留痕。</li>
+          </ol>
+          <div class="accept"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg><span>验收点：冻结在 5 分钟内生效且不可绕过；解冻需双人确认；追溯可定位到设备与班次。</span></div>
+        </div>
+      </div>
+
+      <div class="scenario">
+        <div class="scenario-head"><span class="scenario-no">S4</span><h3>设备故障与停机</h3><span class="who">主责：设备部 + 车间</span></div>
+        <div class="scenario-body">
+          <ol class="steps">
+            <li>设备报警由 SCADA/MDC 采集，MES 自动将关联工单置为“异常暂停”。</li>
+            <li>Andon 升级通知设备维修，维修工在 PDA 接单并记录到场时间。</li>
+            <li>EAM 生成维修工单，关联备件领用，WMS 出库并计入设备维修成本。</li>
+            <li>修复后扫码复位，MES 恢复工单，停机时长与原因自动计入 OEE。</li>
+            <li>周会查看停机 TOP3 与 MTTR，形成改善课题并跟踪关闭。</li>
+          </ol>
+          <div class="accept"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg><span>验收点：停机无需人工填表；OEE 可按设备/班次复算；每台设备停机原因可追到责任单。</span></div>
+        </div>
+      </div>
+
+      <div class="scenario">
+        <div class="scenario-head"><span class="scenario-no">S5</span><h3>月结对账</h3><span class="who">主责：财务部</span></div>
+        <div class="scenario-body">
+          <ol class="steps">
+            <li>月末 WMS 冻结库存，输出库存快照；MES 输出在制与完工齐套。</li>
+            <li>ERP 按工单归集料、工、费，生成工单成本与差异分析。</li>
+            <li>接口对账报表比对 ERP 与 WMS 出入库凭证，差异项自动列清单。</li>
+            <li>差异由责任部门在 2 个工作日内处理，超期进入升级流程。</li>
+            <li>关账后发布经营看板：准交率、库存周转、毛利率、月结天数。</li>
+          </ol>
+          <div class="accept"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg><span>验收点：月结 ≤5 天；账实差异 ≤0.5%；成本可追到工单与工序。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 08 组织与治理 ============ -->
+    <section class="sec" id="sec8">
+      <div class="sec-head">
+        <span class="sec-no">08 / GOVERNANCE</span>
+        <h2>项目组织与治理</h2>
+        <p>这类项目的本质是管理变革，不是 IT 交付。组织设计不对，再好的系统也推不动。</p>
+      </div>
+
+      <h3>三层组织</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>层级</th><th>组成</th><th>职责</th><th>节奏</th></tr></thead>
+          <tbody>
+            <tr><td>指导委员会</td><td>总经理 / 副总、财务、制造、IT 负责人</td><td>定范围、批预算、解决跨部门冲突</td><td>每月 1 次</td></tr>
+            <tr><td>项目办（PMO）</td><td>项目经理、IT 架构、数据管家、供应商 PM</td><td>计划、进度、风险、变更、验收组织</td><td>每周 1 次</td></tr>
+            <tr><td>业务组</td><td>计划、车间、仓储、质量、设备骨干</td><td>流程确认、UAT、培训、上线护航</td><td>每周 2 次（阶段内）</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>RACI（节选）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>事项</th><th>发起人</th><th>项目经理</th><th>业务 Owner</th><th>IT 架构</th><th>供应商</th></tr></thead>
+          <tbody>
+            <tr><td>范围与目标确认</td><td class="mono">A</td><td class="mono">R</td><td class="mono">C</td><td class="mono">C</td><td class="mono">I</td></tr>
+            <tr><td>流程冻结</td><td class="mono">I</td><td class="mono">C</td><td class="mono">A/R</td><td class="mono">C</td><td class="mono">C</td></tr>
+            <tr><td>接口方案</td><td class="mono">I</td><td class="mono">A</td><td class="mono">C</td><td class="mono">R</td><td class="mono">R</td></tr>
+            <tr><td>主数据清洗</td><td class="mono">I</td><td class="mono">A</td><td class="mono">R</td><td class="mono">C</td><td class="mono">C</td></tr>
+            <tr><td>UAT 与验收</td><td class="mono">A</td><td class="mono">R</td><td class="mono">R</td><td class="mono">C</td><td class="mono">C</td></tr>
+            <tr><td>上线决策</td><td class="mono">A</td><td class="mono">R</td><td class="mono">C</td><td class="mono">C</td><td class="mono">I</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12px;color:var(--muted)">R 负责执行　A 最终批准　C 需咨询　I 需知会</p>
+
+      <h3>变更控制</h3>
+      <p>任何新增需求必须走《变更申请单》：说明业务价值、影响范围、工作量、是否影响门禁。由 PMO 评估、业务 Owner 与项目经理双签后进入排期。<span class="strong">阶段内不接受口头需求</span>，未排期的进需求池，在阶段评审时统一决策。</p>
+
+      <div class="callout warn">
+        <svg viewBox="0 0 24 24" class="ic"><use href="#i-alert"/></svg>
+        <div><strong>没有业务 Owner 的系统，上线即废弃。</strong> Owner 的职责不是签字，而是对“流程是否合理、数据是否可信、人员是否在用”负责。</div>
+      </div>
+    </section>
+
+    <!-- ============ 09 切换与护航 ============ -->
+    <section class="sec" id="sec9">
+      <div class="sec-head">
+        <span class="sec-no">09 / CUTOVER</span>
+        <h2>上线切换与护航</h2>
+        <p>切换方案要在上线前一个月定稿，并至少演练三次。回退不是失败，是方案的一部分。</p>
+      </div>
+
+      <h3>切换策略选择</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>策略</th><th>适用条件</th><th>优点</th><th>风险</th></tr></thead>
+          <tbody>
+            <tr><td>并行运行</td><td>财务、关键库存等不容错的模块</td><td>风险最低，可对照</td><td>双录疲劳，必须设定退出日期（建议 ≤4 周）</td></tr>
+            <tr><td>分段切换</td><td>多车间、多产线</td><td>问题局部化，便于复制</td><td>跨段接口需额外维护</td></tr>
+            <tr><td>一次性切换</td><td>单车间、流程简单、准备充分</td><td>干净利落，无双套数据</td><td>回退成本高，需完整演练</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>数据初始化三件事</h3>
+      <ol>
+        <li><span class="strong">静态数据</span>：物料、BOM、工艺路线、库位、设备、供应商、客户——提前两周导入并抽检。</li>
+        <li><span class="strong">动态数据</span>：未结工单、在途采购、未清销售订单——按截止时点冻结，逐条核对。</li>
+        <li><span class="strong">期初库存</span>：停线盘点，双人复核，差异在切换前处理完毕，不接受“上线后再调”。</li>
+      </ol>
+
+      <h3>回退条件（任一触发即回退）</h3>
+      <ul>
+        <li>核心单据无法生成或大面积报错，业务停摆超过 2 小时。</li>
+        <li>库存或成本数据出现系统性偏差，且 4 小时内无法定位。</li>
+        <li>接口连续失败导致账实不符，人工无法在当日补齐。</li>
+        <li>关键用户无法完成基本操作，错误率超过 10%。</li>
+      </ul>
+
+      <h3>上线后 30 天护航</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>机制</th><th>做法</th><th>责任</th></tr></thead>
+          <tbody>
+            <tr><td>日站会（15 分钟）</td><td>昨日问题、今日风险、需协调事项</td><td>项目经理</td></tr>
+            <tr><td>问题分级</td><td>P1 停线 30 分钟响应 / P2 当日 / P3 三个工作日</td><td>运维 + 供应商</td></tr>
+            <tr><td>数据巡检</td><td>每日检查接口失败、异常单据、未报工工单</td><td>数据管家</td></tr>
+            <tr><td>周复盘</td><td>问题 TOP5、指标变化、改进项关闭情况</td><td>PMO</td></tr>
+            <tr><td>退出护航</td><td>连续两周 P1=0、P2 收敛，移交运维</td><td>指导委员会</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ 10 验收 ============ -->
+    <section class="sec" id="sec10">
+      <div class="sec-head">
+        <span class="sec-no">10 / ACCEPTANCE</span>
+        <h2>验收标准</h2>
+        <p>验收标准必须写进合同，并且可判定。不能出现“系统运行稳定”“用户满意”这类无法验证的表述。</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>层级</th><th>判定标准</th><th>证据</th><th>不通过怎么处理</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="cell-tag tag-t">功能验收</span></td>
+              <td>P0 功能 100% 通过；P1 ≥95%；接口 15 条全部联调通过</td>
+              <td>测试用例执行记录、缺陷清单</td>
+              <td>P0 未通过不予上线；缺陷修复后回归</td>
+            </tr>
+            <tr>
+              <td><span class="cell-tag tag-a">业务验收</span></td>
+              <td>5 条穿行剧本全部通过；八个指标达到阶段目标或趋势达标</td>
+              <td>UAT 签字记录、指标看板截图</td>
+              <td>剧本不通过则延长并行期，指标未达标制定专项</td>
+            </tr>
+            <tr>
+              <td><span class="cell-tag tag-b">数据验收</span></td>
+              <td>主数据 ≥99%、库存准确率 ≥98%、追溯完整率 100%</td>
+              <td>抽检报告、盘点报告、追溯演练记录</td>
+              <td>不达标不进入下一阶段，由数据管家牵头整改</td>
+            </tr>
+            <tr>
+              <td><span class="cell-tag">运维验收</span></td>
+              <td>备份恢复演练成功；监控告警覆盖核心接口；SOP 齐备</td>
+              <td>演练报告、监控截图、文档清单</td>
+              <td>补齐后复验，运维方可接手</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout note">
+        <svg viewBox="0 0 24 24" class="ic"><use href="#i-info"/></svg>
+        <div><strong>验收组织：</strong>业务 Owner 主导、PMO 组织、IT 与供应商参与，指导委员会最终批准。签字人必须实际使用过系统，不能只由管理层代签。</div>
+      </div>
+    </section>
+
+    <!-- ============ 11 风险 ============ -->
+    <section class="sec" id="sec11">
+      <div class="sec-head">
+        <span class="sec-no">11 / RISK REGISTER</span>
+        <h2>风险登记册</h2>
+        <p>风险不是列出来好看，每条都要有触发信号与责任人。触发信号比概率更有用。</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>风险</th><th>触发信号</th><th>影响</th><th>应对</th><th>责任人</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">R1</td><td>主数据质量不达标</td><td>清洗三轮仍有 >5% 重复码</td><td>高</td><td>提前 8 周启动专项，设专职数据管家，清洗纳入考核</td><td>数据管家</td></tr>
+            <tr><td class="mono">R2</td><td>业务方参与不足</td><td>周例会连续两次无业务 Owner 到场</td><td>高</td><td>Owner 书面授权 + 发起人约谈 + 需求不排期</td><td>项目经理</td></tr>
+            <tr><td class="mono">R3</td><td>范围蔓延</td><td>阶段内新增需求 >5 条</td><td>高</td><td>变更单双签，未排期进需求池，MVP 锁定</td><td>PMO</td></tr>
+            <tr><td class="mono">R4</td><td>现场抵触报工</td><td>报工及时率 <80%，出现代扫</td><td>高</td><td>报工动作减到最少，班组长激励，异常由系统兜底</td><td>车间主任</td></tr>
+            <tr><td class="mono">R5</td><td>标准工时不准</td><td>APS 计划与实绩偏差 >30%</td><td>高</td><td>工时实测 + 季度复核，偏差超阈值自动预警</td><td>工艺经理</td></tr>
+            <tr><td class="mono">R6</td><td>供应商顾问撤离</td><td>关键配置只有顾问会改</td><td>中</td><td>双人跟学、配置文档验收、知识转移纳入付款节点</td><td>IT 架构</td></tr>
+            <tr><td class="mono">R7</td><td>接口静默丢数据</td><td>日对账出现无法解释的差异</td><td>中</td><td>幂等 + 死信队列 + 告警 + 每日对账报表</td><td>集成负责人</td></tr>
+            <tr><td class="mono">R8</td><td>老设备无接口</td><td>关键设备无法采集状态</td><td>中</td><td>先加传感器与网关，按投入产出排序，不追求全覆盖</td><td>设备经理</td></tr>
+            <tr><td class="mono">R9</td><td>并行期双录疲劳</td><td>同一数据两处录入超过 3 周</td><td>中</td><td>设并行退出日期，逐条关闭双录点</td><td>项目经理</td></tr>
+            <tr><td class="mono">R10</td><td>上线窗口撞旺季</td><td>上线月订单量为全年峰值</td><td>中</td><td>避开旺季，准备回退预案与加班护航排班</td><td>指导委员会</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ 12 投入 ============ -->
+    <section class="sec" id="sec12">
+      <div class="sec-head">
+        <span class="sec-no">12 / INVESTMENT</span>
+        <h2>投入结构</h2>
+        <p>不给具体报价，给结构与压缩顺序。预算评审时先看比例是否合理，再谈绝对值。</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>科目</th><th class="mono">占比</th><th>包含内容</th><th>可压缩性</th></tr></thead>
+          <tbody>
+            <tr><td>软件许可 / 订阅</td><td class="mono">25–35%</td><td>ERP、MES、WMS、APS、QMS 许可与数据库</td><td>中：可分期、可按坐席</td></tr>
+            <tr><td>实施服务</td><td class="mono">25–35%</td><td>调研、配置、开发、集成、UAT 支持</td><td>低：压缩等于压缩质量</td></tr>
+            <tr><td>硬件与网络</td><td class="mono">10–15%</td><td>服务器 / 云资源、扫码枪、PDA、标签打印、车间网络</td><td>中：可租可买</td></tr>
+            <tr><td>数据治理</td><td class="mono">8–12%</td><td>清洗人力、盘点、编码落地、数据管家投入</td><td>低：砍这里必返工</td></tr>
+            <tr><td>培训与变革</td><td class="mono">5–8%</td><td>分层培训、操作考核、上线激励</td><td>低：直接影响使用率</td></tr>
+            <tr><td>首年运维</td><td class="mono">8–12%</td><td>运维人力、升级、巡检、SLA 支持</td><td>低：必须预留</td></tr>
+            <tr><td>预备金</td><td class="mono">5–10%</td><td>范围微调、接口增补、突发问题</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn">
+        <svg viewBox="0 0 24 24" class="ic"><use href="#i-alert"/></svg>
+        <div><strong>预算不够时的压缩顺序：</strong>先砍二期场景 → 再减并发坐席与报表数量 → 再延后非关键设备联网。<span class="strong">不要砍数据治理、培训和运维</span>，这三项省下的钱，会在上线后以三倍代价还回来。</div>
+      </div>
+
+      <h3>三年 TCO 要一起算</h3>
+      <p>许可只是入口。三年总拥有成本 = 许可 + 实施 + 硬件 + 每年运维（通常为许可的 18–22%）+ 内部人力 + 二次开发。<span class="strong">二次开发是最容易被低估的一项</span>，建议在合同里约定“标准功能优先、定制需评估升级影响”。</p>
+    </section>
+
+    <!-- ============ 13 附录 ============ -->
+    <section class="sec" id="sec13">
+      <div class="sec-head">
+        <span class="sec-no">13 / APPENDIX</span>
+        <h2>附录：上线检查清单</h2>
+        <p>24 项，逐条确认后再定上线日期。勾选状态保存在本机浏览器，可用于内部预检。</p>
+      </div>
+
+      <div class="check-group">A · 组织与机制</div>
+      <div class="check-list">
+        <label class="check"><input type="checkbox" id="c1"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span><span class="txt">发起人已书面授权范围、预算与上线决策权</span></label>
+        <label class="check"><input type="checkbox" id="c2"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span><span class="txt">每个系统都有明确的业务 Owner，并在启动会确认</span></label>
+        <label class="check"><input type="checkbox" id="c3"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span><span class="txt">周例会、月度指导委员会、变更评审机制已运行 ≥4 周</span></label>
+        <label class="check"><input type="checkbox" id="c4"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span><span class="txt">变更申请单模板已发布，阶段内需求全部走单</span></label>
+      </div>
+
+      <div class="check-group">B · 数据与主数据</div>
+      <div class="check-list">
+        <label class="check"><input type="checkbox" id="c5"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span><span class="txt">物料编码清洗完成，重复码与无效码已处理</span></label>
+        <label class="check"><input type="checkbox" id="c6"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span><span class="txt">BOM 与工艺路线版本冻结，变更流程已生效</span></label>
+        <label class="check"><input type="checkbox" id="c7"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span><span class="txt">库位、设备、供应商、客户主数据完整并抽检通过</span></label>
+        <label class="check"><input type="checkbox" id="c8"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span><span class="txt">期初库存盘点完成，双人复核，差异已处理</span></label>
+        <label class="check"><input type="checkbox" id="c9"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span><span class="txt">数据管家名单与职责已发布，分发回执机制可用</span></label>
+        <label class="check"><input type="checkbox" id="c10"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span><span class="txt">主数据抽检报告 ≥99%，并留存证据</span></label>
+      </div>
+
+      <div class="check-group">C · 系统与接口</div>
+      <div class="check-list">
+        <label class="check"><input type="checkbox" id="c11"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span><span class="txt">15 条关键接口全部联调通过，含失败重试与死信</span></label>
+        <label class="check"><input type="checkbox" id="c12"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span><span class="txt">角色与权限矩阵确认，关键操作有审计日志</span></label>
+        <label class="check"><input type="checkbox" id="c13"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span><span class="txt">单据、标签、看板模板打印验证通过</span></label>
+        <label class="check"><input type="checkbox" id="c14"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span><span class="txt">核心报表与指标看板完成口径核对</span></label>
+        <label class="check"><input type="checkbox" id="c15"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span><span class="txt">异常与告警覆盖核心接口、关键任务与库存阈值</span></label>
+        <label class="check"><input type="checkbox" id="c16"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span><span class="txt">备份与恢复演练成功，RTO/RPO 已确认</span></label>
+        <label class="check"><input type="checkbox" id="c17"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span><span class="txt">性能压测通过：高峰期报工与扫码不超时</span></label>
+      </div>
+
+      <div class="check-group">D · 现场与切换</div>
+      <div class="check-list">
+        <label class="check"><input type="checkbox" id="c18"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span><span class="txt">分层培训完成，关键用户操作考核合格</span></label>
+        <label class="check"><input type="checkbox" id="c19"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span><span class="txt">扫码枪、PDA、标签打印、车间网络覆盖验证</span></label>
+        <label class="check"><input type="checkbox" id="c20"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span><span class="txt">看板、Andon、电子秤等现场设备就位并联动</span></label>
+        <label class="check"><input type="checkbox" id="c21"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span><span class="txt">五条穿行剧本在 UAT 全部通过并签字</span></label>
+        <label class="check"><input type="checkbox" id="c22"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span><span class="txt">切换演练 ≥3 次，切换脚本与责任人明确</span></label>
+        <label class="check"><input type="checkbox" id="c23"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span><span class="txt">回退条件、回退步骤、回退决策人已确认</span></label>
+        <label class="check"><input type="checkbox" id="c24"><span class="box"><svg viewBox="0 0 24 24" class="ic"><use href="#i-check"/></svg></span><span class="txt">30 天护航值班表与问题分级机制发布</span></label>
+      </div>
+
+      <h3 style="margin-top:30px">交付文档清单</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>文档</th><th>责任人</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr><td>项目章程与范围清单</td><td>项目经理</td><td>锁定范围与决策机制</td></tr>
+            <tr><td>诊断报告（一页纸）</td><td>PMO</td><td>对齐病灶与优先级</td></tr>
+            <tr><td>指标定义卡</td><td>数据管家</td><td>统一口径与取数</td></tr>
+            <tr><td>主数据与编码手册</td><td>数据管家</td><td>长期治理依据</td></tr>
+            <tr><td>接口清单与规范</td><td>IT 架构</td><td>集成开发与验收</td></tr>
+            <tr><td>UAT 用例与签字记录</td><td>业务 Owner</td><td>验收证据</td></tr>
+            <tr><td>切换与回退方案</td><td>项目经理</td><td>上线执行</td></tr>
+            <tr><td>运维手册与 SOP</td><td>运维负责人</td><td>稳态运行</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout plain">
+        <svg viewBox="0 0 24 24" class="ic"><use href="#i-info"/></svg>
+        <div>术语与系统边界参见配套的<a href="../factory-software-atlas/index.html">《工厂软件图谱》</a>：MES / MOM、MRP / APS、WMS / WCS 的区别，以及 58 套系统的定位，都在那里。</div>
+      </div>
+    </section>
+
+    <footer class="doc-foot site-foot">
+      <span>中型离散制造数字化落地实施方案 · V1.2</span>
+      <nav aria-label="站点导航">
+        <a href="../index.html">首页</a>
+        <a href="../factory-software-atlas/index.html">系统图谱</a>
+        <a href="../implementation-plan/index.html">实施方案</a>
+        <a href="../tools/index.html">建设清单</a>
+        <a href="../index.html#feedback">纠错与建议</a>
+      </nav>
+      <span>本方案为个人独立整理的目标值与方法模板，不代表任何厂商或机构；落地时须按企业实际基线与约束校准。</span>
+    </footer>
+  </div>
+</main>
+
+<script src="../data/metrics.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 指标卡：渲染自全站指标库 ---------- */
+  (function renderKpis() {
+    var grid = document.getElementById('kpiGrid');
+    if (!grid || typeof METRICS === 'undefined') return;
+    grid.innerHTML = METRICS.map(function (m) {
+      return '<div class="kpi">' +
+        '<div class="kpi-top"><span class="kpi-name">' + m.name + '</span><span class="kpi-code">' + m.code + '</span></div>' +
+        '<p class="kpi-formula">' + m.formula + '</p>' +
+        '<div class="kpi-foot"><span class="kpi-base">' + m.base + '</span>' +
+        '<span class="kpi-arrow">→</span><span class="kpi-target">' + m.target + '</span>' +
+        '<span class="kpi-owner">' + m.owner + '</span></div>' +
+        '</div>';
+    }).join('');
+  })();
+
+  /* ---------- 目录高亮 ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+
+  function syncToc() {
+    var y = window.scrollY || document.documentElement.scrollTop;
+    var active = 0;
+    sections.forEach(function (sec, i) {
+      if (sec && sec.offsetTop - 120 <= y) active = i;
+    });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === active); });
+  }
+  window.addEventListener('scroll', syncToc, { passive: true });
+  window.addEventListener('resize', syncToc);
+  syncToc();
+
+  /* ---------- 检查清单持久化 ---------- */
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.check input'));
+  var KEY = 'fsa:plan:checks';
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { store = {}; }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* 隐私模式忽略 */ }
+  }
+
+  function updateProgress() {
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    var text = document.getElementById('progressText');
+    var bar = document.getElementById('progressBar');
+    if (text) text.textContent = done + ' / ' + boxes.length;
+    if (bar) bar.style.width = Math.round((done / boxes.length) * 100) + '%';
+  }
+
+  boxes.forEach(function (cb) {
+    var label = cb.closest('.check');
+    if (store[cb.id]) {
+      cb.checked = true;
+      label.classList.add('done');
+    }
+    cb.addEventListener('change', function () {
+      label.classList.toggle('done', cb.checked);
+      store[cb.id] = cb.checked;
+      save();
+      updateProgress();
+    });
+  });
+  updateProgress();
+
+  /* ---------- 任务分解持久化（与上线检查清单分开计数） ---------- */
+  var tasks = Array.prototype.slice.call(document.querySelectorAll('.task-row input'));
+  var TASK_KEY = 'fsa:plan:tasks';
+  var taskStore = {};
+  try { taskStore = JSON.parse(localStorage.getItem(TASK_KEY) || '{}') || {}; } catch (e) { taskStore = {}; }
+
+  function updateTaskProgress() {
+    var done = tasks.filter(function (b) { return b.checked; }).length;
+    var text = document.getElementById('taskDone');
+    var bar = document.getElementById('taskBar');
+    if (text) text.textContent = done + ' / ' + tasks.length;
+    if (bar) bar.style.width = (tasks.length ? Math.round((done / tasks.length) * 100) : 0) + '%';
+  }
+
+  tasks.forEach(function (cb) {
+    var row = cb.closest('.task-row');
+    if (taskStore[cb.id]) {
+      cb.checked = true;
+      row.classList.add('done');
+    }
+    cb.addEventListener('change', function () {
+      row.classList.toggle('done', cb.checked);
+      taskStore[cb.id] = cb.checked;
+      try { localStorage.setItem(TASK_KEY, JSON.stringify(taskStore)); } catch (e) { /* 隐私模式忽略 */ }
+      updateTaskProgress();
+    });
+  });
+  updateTaskProgress();
+
+  /* ---------- 打印 ---------- */
+  var printBtn = document.getElementById('printBtn');
+  if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+})();
+</script>
+</body>
+</html>

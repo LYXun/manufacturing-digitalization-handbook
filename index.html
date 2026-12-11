@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>制造业数字化手册 · 软件全景与落地实施</title>
+<meta name="description" content="工厂制造业数字化资料站：58 套系统图谱、ISA-95 五层架构、从订单到交付的数据链路，以及中型离散制造的主链路落地实施方案。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312181a'/%3E%3Cpath d='M6 25h20M8 25V15l6 4v-4l6 4V9h4v16' fill='none' stroke='%23bf4423' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  :root{
+    --ink:#16201d; --ink-2:#36423d; --muted:#6d7873;
+    --paper:#f2efe7; --paper-2:#e8e4d8; --surface:#fbfaf6; --surface-2:#f6f3ea;
+    --line:#d9d3c4; --line-2:#c1baa7;
+    --accent:#bf4423; --accent-soft:#f7e7df;
+    --teal:#1e5b53; --teal-soft:#e3eeea;
+    --rail:#12181a;
+    --f-body:"PingFang SC","Microsoft YaHei","Source Han Sans SC","Noto Sans SC",sans-serif;
+    --f-mono:"Cascadia Mono","Consolas","SFMono-Regular",monospace;
+    --f-serif:"Georgia","Songti SC","STSong",serif;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0; font-family:var(--f-body); font-size:14px; line-height:1.75; color:var(--ink-2);
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(rgba(22,32,29,.03) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(22,32,29,.03) 1px,transparent 1px);
+    background-size:40px 40px;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  h1,h2,h3{margin:0;color:var(--ink);font-weight:700}
+  p{margin:0}
+  a{color:inherit}
+  .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+  /* ---- 通用容器 ---- */
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+  .kicker{display:flex;align-items:center;gap:9px;font-family:var(--f-mono);font-size:10px;
+    letter-spacing:.22em;color:var(--accent);text-transform:uppercase}
+  .kicker .tick{width:20px;height:2px;background:var(--accent);display:inline-block}
+
+  /* ---- 首屏 ---- */
+  .hero{padding:74px 0 56px;border-bottom:1px solid var(--line-2);position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.55fr .9fr;gap:56px;align-items:end}
+  .hero h1{font-size:clamp(36px,4.6vw,58px);line-height:1.1;letter-spacing:-.025em;margin:16px 0 20px}
+  .hero h1 span{color:var(--accent)}
+  .hero .lead{font-size:15px;line-height:1.9;max-width:560px}
+  .hero .lead strong{color:var(--ink);font-weight:600}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:6px;
+    border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);font-size:13px;
+    text-decoration:none;transition:all .16s}
+  .btn .ic{width:15px;height:15px}
+  .btn:hover{border-color:var(--ink-2);background:#fff;transform:translateY(-1px)}
+  .btn-dark{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .btn-dark:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  .hero-side{border-left:1px solid var(--line);padding-left:26px}
+  .hero-side .lbl{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.16em;color:var(--muted);margin-bottom:12px}
+  .idx{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+  .idx li{display:flex;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink-2)}
+  .idx li em{font-family:var(--f-mono);font-style:normal;font-size:10px;color:var(--line-2)}
+  .idx li b{margin-left:auto;font-family:var(--f-mono);font-size:11px;color:var(--muted);font-weight:400}
+
+  /* ---- 数据条 ---- */
+  .numbers{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line-2)}
+  .num{padding:20px 0 20px 22px;border-right:1px solid var(--line)}
+  .num:first-child{padding-left:0}
+  .num:last-child{border-right:none}
+  .num b{display:block;font-family:var(--f-mono);font-size:30px;font-weight:600;color:var(--ink);line-height:1.05}
+  .num b i{font-style:normal;font-size:13px;color:var(--accent);margin-left:2px}
+  .num span{display:block;margin-top:6px;font-size:11.5px;color:var(--muted)}
+
+  /* ---- 两个入口 ---- */
+  .entries{padding:56px 0 20px}
+  .sec-label{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:22px}
+  .sec-label h2{font-size:22px;letter-spacing:-.01em}
+  .sec-label span{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;color:var(--muted)}
+  .entry-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .entry-wide{grid-column:1/-1;padding:22px 26px}
+  .entry-wide .desc{max-width:820px}
+  .entry-wide .entry-foot{position:static;margin-top:12px}
+  .ind-strip{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+  .ind-cell{flex:1 1 180px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);padding:10px 14px}
+  .ind-cell b{display:block;font-size:12.5px;color:var(--ink)}
+  .ind-cell span{display:block;font-family:var(--f-mono);font-size:10px;color:var(--muted);letter-spacing:.04em;margin-top:2px}
+
+  .entry{
+    display:flex;flex-direction:column;position:relative;overflow:hidden;
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    padding:26px 26px 22px;text-decoration:none;color:inherit;
+    transition:transform .2s var(--ease),border-color .2s,box-shadow .2s;
+  }
+  .entry::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);
+    transform:scaleY(0);transform-origin:top;transition:transform .25s var(--ease)}
+  .entry:hover{transform:translateY(-3px);border-color:var(--line-2);box-shadow:0 22px 40px -30px rgba(22,32,29,.7)}
+  .entry:hover::before{transform:scaleY(1)}
+  .entry-no{font-family:var(--f-serif);font-size:46px;line-height:1;color:var(--paper-2);font-weight:700;
+    position:absolute;right:22px;top:14px}
+  .entry-tag{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.18em;color:var(--accent);margin-bottom:10px}
+  .entry h3{font-size:22px;letter-spacing:-.01em;margin-bottom:6px}
+  .entry .sub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+  .entry .desc{font-size:13px;line-height:1.8;margin-bottom:16px;max-width:420px}
+
+  .visual{height:88px;margin:2px 0 16px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+  .vbar{display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:9px;color:var(--muted)}
+  .vbar .code{width:20px;color:var(--line-2)}
+  .vbar .bar{height:9px;border-radius:2px;background:var(--paper-2);flex:1;position:relative;overflow:hidden}
+  .vbar .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--line-2);border-radius:2px;display:block}
+  .vbar.hot .bar i{background:var(--accent);opacity:.75}
+  .vbar.hot .code{color:var(--accent)}
+
+  .vroad{display:flex;align-items:flex-start;gap:0;padding-top:10px}
+  .vroad .node{flex:1;position:relative;text-align:center}
+  .vroad .node::before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:var(--line-2)}
+  .vroad .node:first-child::before{left:50%}
+  .vroad .node:last-child::before{right:50%}
+  .vroad .dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--line-2);background:var(--surface);
+    position:relative;margin:0 auto 7px}
+  .vroad .node.on .dot{border-color:var(--accent);background:var(--accent)}
+  .vroad .wk{font-family:var(--f-mono);font-size:8.5px;letter-spacing:.04em;color:var(--line-2)}
+
+  .entry-list{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:6px}
+  .entry-list li{position:relative;padding-left:14px;font-size:12.5px;line-height:1.65}
+  .entry-list li::before{content:"";position:absolute;left:1px;top:9px;width:4px;height:4px;border-radius:50%;background:var(--line-2)}
+  .entry-foot{margin-top:auto;display:flex;align-items:center;gap:8px;padding-top:14px;border-top:1px dashed var(--line);
+    font-size:12.5px;color:var(--accent);font-weight:600}
+  .entry-foot .ic{width:15px;height:15px;transition:transform .18s var(--ease)}
+  .entry:hover .entry-foot .ic{transform:translateX(4px)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+  .chip{font-size:10.5px;padding:2px 9px;border:1px solid var(--line);border-radius:999px;
+    background:var(--surface-2);color:var(--muted);font-family:var(--f-mono);letter-spacing:.02em}
+
+  /* ---- 阅读顺序 ---- */
+  .order{padding:46px 0 10px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+  .step{background:transparent;border-top:2px solid var(--line-2);padding:16px 2px 0}
+  .step:first-child{border-top-color:var(--accent)}
+  .step .n{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;color:var(--muted);margin-bottom:8px}
+  .step h3{font-size:15px;margin-bottom:6px}
+  .step p{font-size:12.5px;line-height:1.75;color:var(--ink-2);margin-bottom:10px}
+  .step a{font-size:12px;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(191,68,35,.3)}
+  .step a:hover{border-color:var(--accent)}
+
+  /* ---- 页脚 ---- */
+  .foot{margin-top:54px;border-top:1px solid var(--line-2);padding:22px 0 34px;
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-family:var(--f-mono);font-size:10.5px;color:var(--muted);letter-spacing:.02em}
+  .foot a{color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--line-2)}
+  .foot a:hover{color:var(--accent)}
+
+  /* ---- 工具横幅 ---- */
+  .tool-banner{padding:26px 0 6px}
+  .tb{display:flex;align-items:center;gap:26px;background:var(--ink);color:#e8e4d8;border-radius:12px;
+    padding:24px 28px;text-decoration:none;position:relative;overflow:hidden;
+    transition:transform .2s var(--ease),box-shadow .2s}
+  .tb::after{content:"";position:absolute;right:-40px;top:-60px;width:200px;height:200px;border-radius:50%;
+    background:radial-gradient(circle,rgba(191,68,35,.35),transparent 65%)}
+  .tb:hover{transform:translateY(-2px);box-shadow:0 20px 40px -26px rgba(22,32,29,.8)}
+  .tb .entry-tag{color:#e88a6a}
+  .tb h3{color:#fff;font-size:20px;margin:6px 0 8px}
+  .tb p{font-size:12.5px;line-height:1.8;max-width:560px;color:#b9c0ba}
+  .tb-go{margin-left:auto;display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:13px;color:#fff;
+    border:1px solid #3c4646;border-radius:6px;padding:9px 16px;position:relative;z-index:1}
+  .tb:hover .tb-go{border-color:var(--accent);background:rgba(191,68,35,.2)}
+  .tb-go .ic{width:15px;height:15px}
+
+  /* ---- 更新与口径 ---- */
+  .updates{padding:40px 0 6px}
+  .upd{list-style:none;margin:0 0 14px;padding:0;border-top:1px solid var(--line)}
+  .upd li{display:flex;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+  .upd b{font-family:var(--f-mono);font-size:11px;color:var(--accent);min-width:38px}
+  .upd span{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);min-width:78px}
+  .disclaimer{font-size:11.5px;color:var(--muted);line-height:1.8;max-width:760px}
+
+  /* ---- 纠错与建议 ---- */
+  .feedback{padding:34px 0 6px;scroll-margin-top:calc(var(--site-h,56px) + 16px)}
+  .fb-grid{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:16px}
+  .fb-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .fb-card h3{font-size:13.5px;margin-bottom:9px;letter-spacing:0}
+  .fb-card ul,.fb-card ol{margin:0;padding-left:17px;font-size:12px;line-height:1.8;color:var(--ink-2)}
+  .fb-card li{margin-bottom:3px}
+  .fb-card strong{color:var(--ink)}
+  .fb-status{display:inline-block;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.12em;
+    color:var(--accent);background:var(--accent-soft);border:1px solid rgba(191,68,35,.22);
+    border-radius:999px;padding:2px 10px;margin-bottom:9px}
+  .fb-note{font-size:11.5px;line-height:1.75;color:var(--muted);margin:0}
+  @media (max-width:860px){.fb-grid{grid-template-columns:1fr}}
+  @media (max-width:700px){
+    .tb{flex-direction:column;align-items:flex-start;gap:16px;padding:20px}
+    .tb-go{margin-left:0}
+    .upd li{flex-wrap:wrap;gap:4px 12px}
+  }
+
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .hero-grid,.numbers,.entry-grid,.steps{animation:rise .5s var(--ease) both}
+  .numbers{animation-delay:.06s}
+  .entry-grid{animation-delay:.12s}
+  .steps{animation-delay:.18s}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:30px}
+    .hero-side{border-left:none;border-top:1px solid var(--line);padding-left:0;padding-top:20px}
+    .entry-grid{grid-template-columns:1fr}
+    .numbers{grid-template-columns:repeat(3,1fr)}
+    .num:nth-child(3){border-right:none}
+    .num:nth-child(n+4){border-top:1px solid var(--line)}
+    .steps{grid-template-columns:1fr}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 18px}
+    .hero{padding:44px 0 38px}
+    .hero h1{font-size:32px}
+    .numbers{grid-template-columns:repeat(2,1fr)}
+    .num{padding:14px 0 14px 16px}
+    .num:nth-child(2n){border-right:none}
+    .num:nth-child(3){border-top:1px solid var(--line)}
+    .num:nth-child(n+3){border-top:1px solid var(--line)}
+    .entry{padding:22px 20px 18px}
+    .entry-no{font-size:38px}
+    .foot{flex-direction:column;gap:8px}
+  }
+</style>
+</head>
+<body data-site="home">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="i-arrow"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+    <g id="i-layers"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></g>
+    <g id="i-file"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h5"/><path d="M8 13h8"/><path d="M8 17h5"/></g>
+  </defs>
+</svg>
+
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="site-brand" href="./index.html">
+      <span class="site-mark">MD</span>
+      <span class="site-bt"><strong>制造业数字化手册</strong><em>MANUFACTURING DIGITAL HANDBOOK</em></span>
+    </a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a data-nav="home" href="./index.html">首页</a>
+      <a data-nav="atlas" href="./factory-software-atlas/index.html">系统图谱</a>
+      <a data-nav="plan" href="./implementation-plan/index.html">实施方案</a>
+      <a data-nav="industry" href="./industry/index.html">行业版</a>
+      <a data-nav="tools" href="./tools/index.html">建设清单</a>
+    </nav>
+    <span class="site-badge">静态站点 · 离线可用</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker"><span class="tick"></span>制造业数字化 · 资料站</p>
+        <h1>先看懂全景，<br>再落地<span>一条链路</span>。</h1>
+        <p class="lead">工厂里的软件不是一堆孤立的系统，而是分层的、有上下游的一条条链路。这里有两份配套资料：一份把<strong>58 套系统讲清楚</strong>，一份给出<strong>从诊断到稳态的实施方案</strong>。看懂之后，再决定自己该先动哪一步。</p>
+        <div class="hero-actions">
+          <a class="btn btn-dark" href="./factory-software-atlas/index.html">
+            <svg viewBox="0 0 24 24" class="ic"><use href="#i-layers"/></svg>进入系统图谱
+          </a>
+          <a class="btn" href="./implementation-plan/index.html">
+            <svg viewBox="0 0 24 24" class="ic"><use href="#i-file"/></svg>查看实施方案
+          </a>
+          <a class="btn" href="./tools/index.html">
+            <svg viewBox="0 0 24 24" class="ic"><use href="#i-file"/></svg>生成建设清单
+          </a>
+        </div>
+      </div>
+
+      <aside class="hero-side">
+        <p class="lbl">CONTENTS / 目录</p>
+        <ul class="idx">
+          <li><em>01</em>系统图谱 <b>58 套系统</b></li>
+          <li><em>02</em>全景地图 <b>5 层架构</b></li>
+          <li><em>03</em>数据链路 <b>8 个环节</b></li>
+          <li><em>04</em>落地实施方案 <b>4 阶段</b></li>
+          <li><em>05</em>行业版路线 <b>4 个行业</b></li>
+          <li><em>06</em>上线检查清单 <b>24 项</b></li>
+          <li><em>07</em>建设清单生成器 <b>新</b></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="numbers" aria-label="关键数字">
+      <div class="num"><b>58<i>套</i></b><span>制造软件系统</span></div>
+      <div class="num"><b>7<i>类</i></b><span>软件分类</span></div>
+      <div class="num"><b>5<i>层</i></b><span>ISA-95 架构</span></div>
+      <div class="num"><b>15<i>条</i></b><span>关键集成接口</span></div>
+      <div class="num"><b>24<i>项</i></b><span>上线检查清单</span></div>
+    </section>
+  </div>
+
+  <section class="entries" id="entries">
+    <div class="wrap">
+      <div class="sec-label">
+        <h2>两份资料</h2>
+        <span>SELECT A SECTION</span>
+      </div>
+
+      <div class="entry-grid">
+        <a class="entry" href="./factory-software-atlas/index.html">
+          <span class="entry-no">01</span>
+          <span class="entry-tag">SYSTEM ATLAS · 认知</span>
+          <h3>工厂软件图谱</h3>
+          <p class="sub">先建立地图，再谈选型</p>
+
+          <div class="visual" aria-hidden="true">
+            <div class="vbar"><span class="code">L4</span><span class="bar"><i style="width:88%"></i></span></div>
+            <div class="vbar hot"><span class="code">L3</span><span class="bar"><i style="width:96%"></i></span></div>
+            <div class="vbar"><span class="code">L2</span><span class="bar"><i style="width:62%"></i></span></div>
+            <div class="vbar"><span class="code">L1</span><span class="bar"><i style="width:48%"></i></span></div>
+            <div class="vbar"><span class="code">L0</span><span class="bar"><i style="width:34%"></i></span></div>
+          </div>
+
+          <p class="desc">把 ERP、MES、APS、WMS、SCADA、PLM 这些缩写放回它们该在的位置：五层架构、上下游关系、系统边界，以及每套系统的选型要点与常见坑。</p>
+          <ul class="entry-list">
+            <li>58 套系统可搜索、按类别 / 行业 / 部署筛选</li>
+            <li>订单到交付的 8 个环节，逐环看数据怎么流</li>
+            <li>四条选型路线 + 36 个术语速查 + 成熟度自评</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">全景地图</span><span class="chip">系统图谱</span><span class="chip">数据链路</span><span class="chip">选型路线</span><span class="chip">术语</span><span class="chip">自评</span>
+          </div>
+          <span class="entry-foot">进入图谱 <svg viewBox="0 0 24 24" class="ic"><use href="#i-arrow"/></svg></span>
+        </a>
+
+        <a class="entry" href="./implementation-plan/index.html">
+          <span class="entry-no">02</span>
+          <span class="entry-tag">IMPLEMENTATION · 落地</span>
+          <h3>数字化落地实施方案</h3>
+          <p class="sub">从诊断到稳态，一张可验收的路线</p>
+
+          <div class="visual" aria-hidden="true">
+            <div class="vroad">
+              <div class="node on"><span class="dot"></span><span class="wk">G0</span></div>
+              <div class="node on"><span class="dot"></span><span class="wk">G1</span></div>
+              <div class="node on"><span class="dot"></span><span class="wk">G2</span></div>
+              <div class="node"><span class="dot"></span><span class="wk">G3</span></div>
+              <div class="node"><span class="dot"></span><span class="wk">G4</span></div>
+            </div>
+          </div>
+
+          <p class="desc">面向中型离散制造（多品种小批量）：ERP + APS + MES + WMS + QMS 主链路，从数据地基到车间闭环，再到排程与质量，每一步都有退出标准。</p>
+          <ul class="entry-list">
+            <li>六维诊断 + 8 个验收指标（含公式与责任人）</li>
+            <li>15 条关键接口、5 条端到端穿行剧本</li>
+            <li>四阶段五门禁、切换与回退、24 项上线检查</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">诊断</span><span class="chip">指标</span><span class="chip">架构</span><span class="chip">路线图</span><span class="chip">验收</span><span class="chip">风险</span>
+          </div>
+          <span class="entry-foot">打开方案 <svg viewBox="0 0 24 24" class="ic"><use href="#i-arrow"/></svg></span>
+        </a>
+
+        <a class="entry entry-wide" href="./industry/index.html">
+          <span class="entry-no">03</span>
+          <span class="entry-tag">INDUSTRY · 行业</span>
+          <h3>行业版路线</h3>
+          <p class="sub">同一个方法论，不同的先后顺序</p>
+          <p class="desc">通用方案只讲共性，真正决定成败的是行业约束：医药要先过验证与批记录，电子的追溯颗粒度决定召回范围，钢铁的炉次谱系与能源计量就是成本，汽车零部件则被主机厂的审核与交付节奏定义。四条行业路线各自给出四步走法、硬约束与验收口径。</p>
+          <div class="ind-strip" aria-hidden="true">
+            <div class="ind-cell"><b>医药 / 食品</b><span>GMP · 批次 · 验证</span></div>
+            <div class="ind-cell"><b>电子装配</b><span>SMT · 料号追溯 · 良率</span></div>
+            <div class="ind-cell"><b>钢铁 / 冶金</b><span>炉次 · 能源 · 连续生产</span></div>
+            <div class="ind-cell"><b>汽车零部件</b><span>IATF · 主机厂 · 追溯</span></div>
+          </div>
+          <span class="entry-foot">进入行业版 <svg viewBox="0 0 24 24" class="ic"><use href="#i-arrow"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-banner">
+    <div class="wrap">
+      <a class="tb" href="./tools/index.html">
+        <div>
+          <span class="entry-tag">NEW · TOOL</span>
+          <h3>建设清单生成器</h3>
+          <p>选规模、行业、数据基础，再挑最痛的 1–3 个问题，得到系统优先级清单、建设顺序与验收指标。规则与图谱、方案同源，结果可打印或导出 PDF，适合作为立项讨论的初稿。</p>
+        </div>
+        <span class="tb-go">立即生成 <svg viewBox="0 0 24 24" class="ic"><use href="#i-arrow"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="order">
+    <div class="wrap">
+      <div class="sec-label">
+        <h2>建议阅读顺序</h2>
+        <span>HOW TO READ</span>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <p class="n">STEP 01 · 建立框架</p>
+          <h3>先看全景地图</h3>
+          <p>用五层架构把缩写归位，理解为什么系统之间总是对不上。半小时就够。</p>
+          <a href="./factory-software-atlas/index.html#/overview">跳到全景地图</a>
+        </div>
+        <div class="step">
+          <p class="n">STEP 02 · 按需查证</p>
+          <h3>再查具体系统</h3>
+          <p>带着自己的问题搜：MES 和 ERP 到底怎么分工？WMS 与 WCS 的边界在哪？</p>
+          <a href="./factory-software-atlas/index.html#/atlas">进入系统图谱</a>
+        </div>
+        <div class="step">
+          <p class="n">STEP 03 · 对齐落地</p>
+          <h3>最后看实施方案</h3>
+          <p>对照自己的规模与现状，判断该从哪一阶段起步、先补哪块地基、怎么验收。</p>
+          <a href="./implementation-plan/index.html">打开实施方案</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="updates">
+    <div class="wrap">
+      <div class="sec-label">
+        <h2>更新与口径</h2>
+        <span>CHANGELOG</span>
+      </div>
+      <ul class="upd">
+        <li><b>V1.8</b><span>2026-12-11</span>行业版新增汽车零部件路线：主机厂接口与主数据 → 过程质量与追溯（IATF 16949 / SPC）→ 工装与设备保障 → 准时交付与持续改善；集团型同样支持混合路线。</li>
+        <li><b>V1.7</b><span>2026-12-10</span>支持集团 + 行业混合路线：集团先统一主数据与口径，各基地再按行业工艺落地；三条行业路线补充集团型说明。</li>
+        <li><b>V1.6</b><span>2026-12-10</span>新增行业版：医药食品、电子装配、钢铁冶金各一条专属路线（四步走法 + 硬约束 + 专属系统 + 行业任务）；生成器识别这三个行业时自动切换并标注「行业必需」。</li>
+        <li><b>V1.5</b><span>2026-12-10</span>更名《制造业数字化手册》；四页页脚统一「纠错与建议」入口（渠道待接入）；补充内容来源与责任说明。</li>
+        <li><b>V1.4</b><span>2026-12-10</span>实施方案可执行化：阶段 1–4 拆成 25 项按周任务，附 RACI 与交付物，可勾选跟踪、可打印；建设清单的阶段卡可直接跳转到对应任务。</li>
+        <li><b>V1.3</b><span>2026-12-10</span>建设清单改为双栏并列读法：左栏按影响度排（向管理层要资源），右栏按阶段排（排开工顺序）。</li>
+        <li><b>V1.2</b><span>2026-12-10</span>生成器规则校准：影响度与建议阶段分离；行业不匹配的现场系统不再推荐；基础薄弱时下调数据平台权重。</li>
+        <li><b>V1.1</b><span>2026-12-10</span>新增建设清单生成器；系统与指标数据统一抽取到 data/，图谱、方案、工具全站同源。</li>
+        <li><b>V1.0</b><span>2026-12</span>上线系统图谱（58 套系统、五层架构、数据链路）与中型离散制造落地实施方案。</li>
+      </ul>
+      <p class="disclaimer">本站为个人独立整理的制造业通识资料，不代表任何厂商或机构；厂商名单仅作举例，指标目标值为通用参考，不构成商业选型建议。内容中的系统清单与指标口径以 data/ 下的数据文件为唯一来源，页面出现的解释性文字如与此冲突，以数据文件为准。</p>
+    </div>
+  </section>
+
+  <section class="feedback" id="feedback">
+    <div class="wrap">
+      <div class="sec-label">
+        <h2>纠错与建议</h2>
+        <span>FEEDBACK</span>
+      </div>
+      <div class="fb-grid">
+        <div class="fb-card">
+          <h3>值得反馈的四类问题</h3>
+          <ul>
+            <li><strong>事实错误</strong>：系统定位、上下游关系、术语解释写错</li>
+            <li><strong>口径不一致</strong>：同一指标在不同页面算法不同</li>
+            <li><strong>示例过时</strong>：厂商名单、部署方式已发生变化</li>
+            <li><strong>场景不适用</strong>：方案或清单在你的行业里明显跑不通</li>
+          </ul>
+        </div>
+        <div class="fb-card">
+          <h3>按这个格式写，处理最快</h3>
+          <ol>
+            <li>页面与章节，例如「系统图谱 · MES」</li>
+            <li>原文摘录一句，方便定位</li>
+            <li>问题是什么、建议怎么改</li>
+            <li>依据：标准条款、厂商文档或现场经验</li>
+          </ol>
+        </div>
+        <div class="fb-card">
+          <h3>反馈渠道</h3>
+          <!-- 反馈渠道占位：地址确定后，替换下面的 fb-status 与 fb-note 两处文案即可，全站链接无需改动 -->
+          <p class="fb-status">待接入</p>
+          <p class="fb-note">正式渠道（公开 Issue 列表或邮箱）开通后在此处显示。在此之前，本站不收集、不上传任何信息，所有页面均可离线打开。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <footer class="foot site-foot">
+      <span>制造业数字化手册 · V1.8 · 2026-12-11</span>
+      <nav aria-label="站点导航">
+        <a href="./index.html">首页</a>
+        <a href="./factory-software-atlas/index.html">系统图谱</a>
+        <a href="./implementation-plan/index.html">实施方案</a>
+        <a href="./tools/index.html">建设清单</a>
+        <a href="#feedback">纠错与建议</a>
+      </nav>
+      <span>内容为行业通识梳理与方案模板，厂商与数值仅作示例，落地时须按企业实际校准。</span>
+    </footer>
+  </div>
+</main>
+
+</body>
+</html>
